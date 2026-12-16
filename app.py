@@ -1,11 +1,28 @@
-import hmac, os, datetime, re
-from flask import Flask, Response, request, send_from_directory, jsonify
+import os, datetime, re, time, json, urllib.request, urllib.parse
+from html import escape
+from flask import Flask, request, send_from_directory, jsonify, session, redirect
+from itsdangerous import URLSafeTimedSerializer, BadData
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 60_000
 MODEL = "claude-haiku-5-5"
-DAILY_LIMIT = 100
+DAILY_LIMIT = 200          # everyone together
+MEMBER_DAILY_LIMIT = 30    # one member
 used = {}
+
+GHL = "https://services.leadconnectorhq.com"
+TAGS = {"plus": "pink mini member - plus", "basic": "pink mini member - basic"}
+LINK_MINUTES = 15
+plans = {}       # email -> (checked_at, plan, contact_id)
+link_times = {}  # email -> times we sent a sign-in link
+
+SECRET = os.environ.get("SESSION_SECRET", "")
+if len(SECRET) < 32:
+    SECRET = ""  # Too short or missing: nobody can sign in.
+app.secret_key = SECRET or os.urandom(32)
+app.config.update(SESSION_COOKIE_SECURE=True, SESSION_COOKIE_HTTPONLY=True,
+                  SESSION_COOKIE_SAMESITE="Lax",
+                  PERMANENT_SESSION_LIFETIME=datetime.timedelta(days=30))
 
 QUIZZES = {"signature-glow", "coverage"}
 MAGNETS = {"general", "glow-up", "busy-momma", "postpartum", "mistakes",
@@ -15,13 +32,112 @@ PLAN_RULES = {
     "plus": "Her plan is PLUS (automated). If the lesson lists texts the automation sends, tell her what is already sent so she doesn't double text, and help with what to say when someone replies. If it lists none, don't claim anything sends automatically.",
 }
 
-@app.before_request
-def require_password():
-    # Fails closed: with no APP_PASSWORD set, nobody gets in.
-    password = os.environ.get("APP_PASSWORD", "")
-    given = request.authorization.password if request.authorization else ""
-    if not password or not hmac.compare_digest((given or "").encode(), password.encode()):
-        return Response("Sign in required", 401, {"WWW-Authenticate": 'Basic realm="Pink Mini Site"'})
+def signer():
+    return URLSafeTimedSerializer(app.secret_key, salt="signin")
+
+def ghl(method, path, body=None):
+    req = urllib.request.Request(
+        GHL + path, method=method,
+        data=json.dumps(body).encode() if body else None,
+        headers={"Authorization": "Bearer " + os.environ.get("GHL_TOKEN", ""),
+                 "Version": "v3", "Content-Type": "application/json",
+                 "Accept": "application/json", "User-Agent": "pms-member-app"})
+    with urllib.request.urlopen(req, timeout=10) as r:
+        return json.load(r)
+
+def lookup(email, max_age=300):
+    """Returns (plan, contact_id). plan is None if she is not a current member."""
+    hit = plans.get(email)
+    if hit and time.time() - hit[0] < max_age:
+        return hit[1], hit[2]
+    query = urllib.parse.urlencode(
+        {"locationId": os.environ.get("GHL_LOCATION_ID", ""), "email": email})
+    data = ghl("GET", "/contacts/search/duplicate?" + query)
+    contact = (data.get("contact", data) if isinstance(data, dict) else None) or {}
+    plan = None
+    if str(contact.get("email", "")).lower() == email:
+        tags = {str(x).strip().lower() for x in contact.get("tags") or []}
+        plan = next((p for p, tag in TAGS.items() if tag in tags), None)
+    plans[email] = (time.time(), plan, contact.get("id"))
+    return plan, contact.get("id")
+
+def member():
+    """(email, plan) for a signed-in current member, otherwise (None, None)."""
+    email = session.get("email")
+    if not SECRET or not email:
+        return None, None
+    try:
+        plan = lookup(email)[0]
+    except Exception:
+        app.logger.exception("Member check failed")
+        return None, None
+    return (email, plan) if plan else (None, None)
+
+def page(body):
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer"><title>Pink Mini Site</title>
+<style>body{{margin:0;background:#f3e3ea;color:#271a12;font:17px/1.5 Georgia,serif}}
+main{{max-width:400px;margin:auto;padding:40px 18px;text-align:center}}img{{width:190px}}
+input,button{{box-sizing:border-box;width:100%;padding:12px;border-radius:10px;font:inherit;margin-top:10px}}
+input{{border:1px solid #f4d0da;background:#fff}}button{{border:0;background:#d19ca9;font-weight:600}}</style>
+</head><body><main><img src="/logo.png" alt="Pink Mini Site">{body}</main></body></html>"""
+
+LOGIN_FORM = """<p>Enter your email and we'll send you a sign-in link.</p>
+<form method="post" action="/request-link"><input type="email" name="email" required
+placeholder="Your email" autocomplete="email"><button>Email me a link</button></form>"""
+
+def may_send(email):
+    now = time.time()
+    recent = [x for x in link_times.get(email, []) if now - x < 3600]
+    total = sum(1 for times in link_times.values() for x in times if now - x < 86400)
+    if (recent and now - recent[-1] < 60) or len(recent) >= 5 or total >= 200:
+        return False
+    link_times[email] = recent + [now]
+    return True
+
+@app.post("/request-link")
+def request_link():
+    email = request.form.get("email", "").strip().lower()[:200]
+    base = os.environ.get("RENDER_EXTERNAL_URL", "")  # never trust the Host header
+    if SECRET and base and re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email) and may_send(email):
+        try:
+            plan, contact_id = lookup(email, max_age=0)
+            if plan:
+                link = f"{base}/signin?t={signer().dumps(email)}"
+                ghl("POST", "/conversations/messages", {
+                    "type": "Email", "contactId": contact_id, "status": "pending",
+                    "subject": "Your Pink Mini Site sign-in link",
+                    "html": f'<p>Here is your sign-in link. It works for {LINK_MINUTES} minutes.</p>'
+                            f'<p><a href="{escape(link)}">Sign in</a></p>'
+                            "<p>If you didn't ask for this, you can ignore it.</p>"})
+        except Exception:
+            app.logger.exception("Sign-in email failed")
+    # Same answer either way, so nobody can find out who is a member.
+    return page("<p>If that email is on a current membership, a link is on its way. "
+                "Check your inbox and spam folder.</p>")
+
+@app.route("/signin", methods=["GET", "POST"])
+def signin():
+    token = request.values.get("t", "")
+    try:
+        email = signer().loads(token, max_age=LINK_MINUTES * 60)
+        if not SECRET:
+            raise BadData("not set up")
+    except BadData:
+        return page("<p>That link has expired. Ask for a new one.</p>" + LOGIN_FORM)
+    if request.method == "GET":
+        return page(f'<form method="post"><input type="hidden" name="t" value="{escape(token)}">'
+                    "<button>Sign in</button></form>")
+    session.clear()
+    session.permanent = True
+    session["email"] = email
+    return redirect("/")
+
+@app.get("/signout")
+def signout():
+    session.clear()
+    return redirect("/")
 
 def tidy(text):
     # Backstop for the writing rules in instructions.md.
@@ -42,7 +158,10 @@ def lesson(magnet, plan):
 # Only these two files are ever served. Never serve the whole folder.
 @app.get("/")
 def home():
-    return send_from_directory(app.root_path, "index.html")
+    email, plan = member()
+    if not email:
+        return page(LOGIN_FORM)
+    return read("index.html").replace("__PLAN__", plan)
 
 @app.get("/logo.png")
 def logo():
@@ -50,12 +169,15 @@ def logo():
 
 @app.post("/api/ask")
 def ask():
+    email, plan = member()
+    if not email:
+        return jsonify(error="Please refresh and sign in again."), 401
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
         return jsonify(error="Something went wrong. Refresh and try again."), 400
-    magnet, plan = str(data.get("magnet")), str(data.get("plan"))
+    magnet = str(data.get("magnet"))
     want = str(data.get("request", "")).strip()[:600]
-    if magnet not in MAGNETS or plan not in PLAN_RULES or not want:
+    if magnet not in MAGNETS or not want:
         return jsonify(error="Pick your options and tell me what you need."), 400
     if plan == "basic" and magnet in QUIZZES:
         return jsonify(error="Quizzes are part of the Plus plan."), 400
@@ -70,9 +192,10 @@ def ask():
             history += [{"role": "user", "content": str(turn["asked"])[:600]},
                         {"role": "assistant", "content": str(turn["answer"])[:4000]}]
     today = datetime.date.today()
-    if used.get(today, 0) >= DAILY_LIMIT:
+    if used.get(today, 0) >= DAILY_LIMIT or used.get((today, email), 0) >= MEMBER_DAILY_LIMIT:
         return jsonify(error="Daily limit reached. Try again tomorrow."), 429
     used[today] = used.get(today, 0) + 1
+    used[(today, email)] = used.get((today, email), 0) + 1
     try:
         import anthropic
         msg = anthropic.Anthropic().messages.create(
