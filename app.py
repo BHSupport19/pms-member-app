@@ -229,7 +229,7 @@ def ask():
     for turn in (past if isinstance(past, list) else [])[-3:]:
         if isinstance(turn, dict) and turn.get("asked") and turn.get("answer"):
             history += [{"role": "user", "content": str(turn["asked"])[:600]},
-                        {"role": "assistant", "content": str(turn["answer"])[:4000]}]
+                        {"role": "assistant", "content": str(turn["answer"])[:8000]}]
     today = datetime.date.today()
     if used.get(today, 0) >= DAILY_LIMIT or used.get((today, email), 0) >= MEMBER_DAILY_LIMIT:
         return jsonify(error="Daily limit reached. Try again tomorrow."), 429
@@ -243,11 +243,13 @@ def ask():
     try:
         import anthropic
         msg = anthropic.Anthropic().messages.create(
-            model=MODEL, max_tokens=2000,
+            model=MODEL, max_tokens=8000,  # includes the model's thinking
             system=f"{read('instructions.md')}\n\n{PLAN_RULES[plan]}\n\nLESSON:\n{text}",
             messages=history + [{"role": "user", "content": ask_now}])
         answer = "".join(b.text for b in msg.content if b.type == "text").strip()
         answer = tidy(answer)
+        if msg.__dict__.get("stop_reason") == "max_tokens":
+            app.logger.warning("Reply was cut off at max_tokens")
     except Exception:
         app.logger.exception("Claude request failed")
         answer = ""
