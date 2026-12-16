@@ -167,6 +167,38 @@ def home():
 def logo():
     return send_from_directory(app.root_path, "logo.png")
 
+@app.post("/api/help")
+def get_help():
+    email, plan = member()
+    if not email:
+        return jsonify(error="Please refresh and sign in again."), 401
+    data = request.get_json(silent=True)
+    text = str(data.get("message", "")).strip()[:2000] if isinstance(data, dict) else ""
+    if not text:
+        return jsonify(error="Type your question first."), 400
+    today = datetime.date.today()
+    if used.get(("help", today, email), 0) >= 5:
+        return jsonify(error="We've got your messages. We'll be in touch soon."), 429
+    try:
+        support = os.environ.get("SUPPORT_EMAIL", "").strip().lower()
+        query = urllib.parse.urlencode(
+            {"locationId": os.environ.get("GHL_LOCATION_ID", ""), "email": support})
+        data = ghl("GET", "/contacts/search/duplicate?" + query)
+        contact = data.get("contact", data) or {}
+        if not support or str(contact.get("email", "")).lower() != support:
+            raise RuntimeError("SUPPORT_EMAIL is not a contact in this sub-account")
+        ghl("POST", "/conversations/messages", {
+            "type": "Email", "contactId": contact["id"], "status": "pending",
+            "subject": f"Pink Mini Sites help ({plan.title()}): {email}",
+            "html": f"<p><b>From:</b> {escape(email)} ({plan.title()})</p>"
+                    f"<p>{escape(text).replace(chr(10), '<br>')}</p>"
+                    "<p>Reply to the member at the email above, not to this message.</p>"})
+    except Exception:
+        app.logger.exception("Help request failed")
+        return jsonify(error="That didn't send. Please try again in a minute."), 502
+    used[("help", today, email)] = used.get(("help", today, email), 0) + 1
+    return jsonify(ok="Sent! We'll reply to your email.")
+
 @app.post("/api/ask")
 def ask():
     email, plan = member()

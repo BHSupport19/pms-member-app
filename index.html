@@ -53,7 +53,12 @@ form button,#copy{margin-right:6px;border:0;border-radius:10px;padding:12px 18px
 </section>
 <section id="help" hidden>
   <h1>Get help</h1>
-  <div class="card"><p>The support form is coming soon.</p></div>
+  <form id="helpform" class="card">
+    <label>How can we help?
+      <textarea name="message" rows="5" maxlength="2000" required></textarea></label>
+    <button>Send</button>
+    <p id="helpnote"></p>
+  </form>
   <p><a href="/signout">Sign out</a></p>
 </section>
 </main>
@@ -106,6 +111,22 @@ f.onsubmit = async e => {
   locked.forEach(x => x.disabled = false);
 };
 document.getElementById("copy").onclick = () => navigator.clipboard.writeText(ans.textContent.replace(/^Tip:.*$/gm, "").trim());
+const hf = document.getElementById("helpform"), note = document.getElementById("helpnote");
+hf.onsubmit = async e => {
+  e.preventDefault();
+  const b = hf.querySelector("button");
+  b.disabled = true; note.textContent = "Sending...";
+  try {
+    const r = await fetch("/api/help", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({message: hf.elements.message.value})});
+    const d = await r.json();
+    note.textContent = d.ok || d.error;
+    if (d.ok) hf.reset();
+  } catch {
+    note.textContent = "That didn't send. Please try again.";
+  }
+  b.disabled = false;
+};
 </script>
 </body>
 </html>
