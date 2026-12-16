@@ -18,6 +18,10 @@ h1{font:400 32px "Lobster Two",cursive;margin:0 0 12px}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:12px;background:#f7f3f1;border-top:1px solid #f4d0da}
 nav button{flex:1;border:0;border-radius:10px;padding:12px 4px;background:transparent;color:#505256;font:inherit;font-weight:600}
 nav button[aria-selected=true]{background:#d19ca9;color:#271a12}
+label{display:block;font-weight:600;margin-bottom:12px}
+select,textarea{display:block;box-sizing:border-box;width:100%;margin-top:4px;padding:10px;border:1px solid #f4d0da;border-radius:10px;background:#fff;color:#271a12;font:inherit;font-weight:300}
+form button,#copy{border:0;border-radius:10px;padding:12px 18px;background:#d19ca9;color:#271a12;font:inherit;font-weight:600}
+#answer{white-space:pre-wrap;margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -25,10 +29,25 @@ nav button[aria-selected=true]{background:#d19ca9;color:#271a12}
 <header><img src="/logo.png" alt="Pink Mini Site"></header>
 <section id="scripts">
   <h1>Scripts &amp; Ideas</h1>
-  <div class="card"><p><b>Coming soon.</b> Tell me what you need and get a script or idea for your lead magnet.</p></div>
-  <div class="card"><p>Create a social post</p></div>
-  <div class="card"><p>Ideas for using my lead magnet</p></div>
-  <div class="card"><p>Reach out to a cold lead</p></div>
+  <form id="ask" class="card">
+    <label>Plan (test only)
+      <select name="plan"><option value="basic">Basic</option><option value="plus">Plus</option></select></label>
+    <label>Lead magnet
+      <select name="magnet">
+        <option value="general">No specific one</option>
+        <option value="glow-up">Glow-Up Checklist</option>
+        <option value="busy-momma">Busy Momma Glow-Up Checklist</option>
+        <option value="postpartum">Postpartum Glow-Up Checklist</option>
+        <option value="mistakes">Top Skincare Mistakes Guide</option>
+        <option value="skin-analyzer">Skin Analyzer</option>
+        <option value="signature-glow" data-plus>Signature Glow Quiz</option>
+        <option value="coverage" data-plus>Perfect Coverage Quiz</option>
+      </select></label>
+    <label>What do you need?
+      <textarea name="request" rows="3" maxlength="600" required placeholder="A Facebook post, ideas, a message to a cold lead..."></textarea></label>
+    <button>Write it</button>
+  </form>
+  <div class="card" id="result" hidden><p id="answer"></p><button type="button" id="copy">Copy</button></div>
 </section>
 <section id="automation" hidden>
   <h1>Automation</h1>
@@ -51,6 +70,29 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
     document.getElementById(x.dataset.tab).hidden = x !== b;
   });
 });
+const f = document.getElementById("ask"), out = document.getElementById("result"), ans = document.getElementById("answer");
+const filterQuizzes = () => {
+  const basic = f.plan.value === "basic";
+  f.magnet.querySelectorAll("[data-plus]").forEach(o => o.hidden = o.disabled = basic);
+  if (f.magnet.selectedOptions[0].disabled) f.magnet.value = "general";
+};
+f.plan.onchange = filterQuizzes;
+filterQuizzes();
+f.onsubmit = async e => {
+  e.preventDefault();
+  const btn = f.querySelector("button");
+  btn.disabled = true; out.hidden = false; ans.textContent = "Writing...";
+  try {
+    const r = await fetch("/api/ask", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(Object.fromEntries(new FormData(f)))});
+    const d = await r.json();
+    ans.textContent = d.answer || d.error;
+  } catch {
+    ans.textContent = "Something went wrong. Try again.";
+  }
+  btn.disabled = false;
+};
+document.getElementById("copy").onclick = () => navigator.clipboard.writeText(ans.textContent);
 </script>
 </body>
 </html>
