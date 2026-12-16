@@ -121,7 +121,21 @@ f.onsubmit = async e => {
   }
   locked.forEach(x => x.disabled = false);
 };
-document.getElementById("copy").onclick = () => navigator.clipboard.writeText(ans.textContent.replace(/^Tip:.*$/gm, "").trim());
+const copyButton = document.getElementById("copy");
+copyButton.onclick = async () => {
+  const text = ans.textContent.replace(/^Tip:.*$/gm, "").trim();
+  let ok = true;
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    // Some in-app browsers block the clipboard, so try the older way.
+    const t = document.createElement("textarea");
+    t.value = text; t.readOnly = true; t.style.cssText = "position:fixed;opacity:0";
+    document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+    ok = document.execCommand("copy"); t.remove();
+  }
+  copyButton.textContent = ok ? "Copied!" : "Press and hold the text to copy";
+  setTimeout(() => copyButton.textContent = "Copy", 2500);
+};
 const hf = document.getElementById("helpform"), note = document.getElementById("helpnote");
 hf.onsubmit = async e => {
   e.preventDefault();

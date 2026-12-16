@@ -235,12 +235,17 @@ def ask():
         return jsonify(error="Daily limit reached. Try again tomorrow."), 429
     used[today] = used.get(today, 0) + 1
     used[(today, email)] = used.get((today, email), 0) + 1
+    # Long lessons have their own sample posts, so repeat the format last.
+    ask_now = want
+    if not history and re.search(r"\b(posts?|captions?|reels?)\b", want, re.I):
+        ask_now += ("\n\n(Give 3 different post options, numbered, each with its hook style and comment word. "
+                    "Write new ones, don't copy a sample from the lesson. Then ask which one I like and end with one Tip: line.)")
     try:
         import anthropic
         msg = anthropic.Anthropic().messages.create(
             model=MODEL, max_tokens=2000,
             system=f"{read('instructions.md')}\n\n{PLAN_RULES[plan]}\n\nLESSON:\n{text}",
-            messages=history + [{"role": "user", "content": want}])
+            messages=history + [{"role": "user", "content": ask_now}])
         answer = "".join(b.text for b in msg.content if b.type == "text").strip()
         answer = tidy(answer)
     except Exception:
