@@ -38,3 +38,7 @@ What makes a post good:
 - One idea per post and one clear next step, like commenting a word.
 - Invite a conversation. Ask something people actually want to answer.
 - Make the 3 options truly different, such as a relatable moment, a question, and a quick tip or myth.
+- Educate and communicate the payoff. 
+
+Every post option needs a comment word tied to the lead magnet, like SKIN.
+Never skip the "which one?" question or the tip.
