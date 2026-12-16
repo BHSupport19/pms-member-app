@@ -23,6 +23,13 @@ def require_password():
     if not password or not hmac.compare_digest((given or "").encode(), password.encode()):
         return Response("Sign in required", 401, {"WWW-Authenticate": 'Basic realm="Pink Mini Site"'})
 
+def tidy(text):
+    # Backstop for the writing rules in instructions.md.
+    text = re.sub(r"[ \t]*(\u2014| \u2013 |---?)[ \t]*", ", ", text)
+    text = re.sub(r"(\.{3,}|\u2026)(?=\s+\w)", ",", text)
+    text = re.sub(r"\.{3,}|\u2026", ".", text)
+    return text.replace("**", "")
+
 def read(name):
     with open(os.path.join(app.root_path, name), encoding="utf-8") as f:
         return f.read()
@@ -66,6 +73,7 @@ def ask():
             system=f"{read('instructions.md')}\n\n{PLAN_RULES[plan]}\n\nLESSON:\n{text}",
             messages=[{"role": "user", "content": want}])
         answer = "".join(b.text for b in msg.content if b.type == "text").strip()
+        answer = tidy(answer)
     except Exception:
         app.logger.exception("Claude request failed")
         answer = ""
