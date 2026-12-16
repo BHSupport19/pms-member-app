@@ -20,7 +20,7 @@ nav button{flex:1;border:0;border-radius:10px;padding:12px 4px;background:transp
 nav button[aria-selected=true]{background:#d19ca9;color:#271a12}
 label{display:block;font-weight:600;margin-bottom:12px}
 select,textarea{display:block;box-sizing:border-box;width:100%;margin-top:4px;padding:10px;border:1px solid #f4d0da;border-radius:10px;background:#fff;color:#271a12;font:inherit;font-weight:300}
-form button,#copy{border:0;border-radius:10px;padding:12px 18px;background:#d19ca9;color:#271a12;font:inherit;font-weight:600}
+form button,#copy{margin-right:6px;border:0;border-radius:10px;padding:12px 18px;background:#d19ca9;color:#271a12;font:inherit;font-weight:600}
 #answer{white-space:pre-wrap;margin-bottom:12px}
 </style>
 </head>
@@ -45,7 +45,7 @@ form button,#copy{border:0;border-radius:10px;padding:12px 18px;background:#d19c
       </select></label>
     <label>What do you need?
       <textarea name="request" rows="3" maxlength="600" required placeholder="A Facebook post, ideas, a message to a cold lead..."></textarea></label>
-    <button>Write it</button>
+    <button>Write it</button> <button type="button" id="over" hidden>Start over</button>
   </form>
   <div class="card" id="result" hidden><p id="answer"></p><button type="button" id="copy">Copy</button></div>
 </section>
@@ -76,23 +76,38 @@ const filterQuizzes = () => {
   f.magnet.querySelectorAll("[data-plus]").forEach(o => o.hidden = o.disabled = basic);
   if (f.magnet.selectedOptions[0].disabled) f.magnet.value = "general";
 };
-f.plan.onchange = filterQuizzes;
+const box = f.elements.request, send = f.querySelector("button"), over = document.getElementById("over");
+const firstPrompt = box.placeholder;
+let history = [];
+const reset = () => {
+  history = []; out.hidden = true; over.hidden = true; box.value = "";
+  box.placeholder = firstPrompt; send.textContent = "Write it";
+};
+over.onclick = reset;
+f.plan.onchange = () => { filterQuizzes(); reset(); };
+f.magnet.onchange = reset;
 filterQuizzes();
 f.onsubmit = async e => {
   e.preventDefault();
-  const btn = f.querySelector("button");
-  btn.disabled = true; out.hidden = false; ans.textContent = "Writing...";
+  const body = {plan: f.plan.value, magnet: f.magnet.value, request: box.value, history};
+  const locked = [send, over, f.plan, f.magnet];
+  locked.forEach(x => x.disabled = true); out.hidden = false; ans.textContent = "Writing...";
   try {
     const r = await fetch("/api/ask", {method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify(Object.fromEntries(new FormData(f)))});
+      body: JSON.stringify(body)});
     const d = await r.json();
     ans.textContent = d.answer || d.error;
+    if (d.answer) {
+      history = [...history, {asked: body.request, answer: d.answer}].slice(-3);
+      box.value = ""; box.placeholder = "Which one? Or what should I change?";
+      send.textContent = "Send"; over.hidden = false;
+    }
   } catch {
     ans.textContent = "Something went wrong. Try again.";
   }
-  btn.disabled = false;
+  locked.forEach(x => x.disabled = false);
 };
-document.getElementById("copy").onclick = () => navigator.clipboard.writeText(ans.textContent);
+document.getElementById("copy").onclick = () => navigator.clipboard.writeText(ans.textContent.replace(/^Tip:.*$/gm, "").trim());
 </script>
 </body>
 </html>
