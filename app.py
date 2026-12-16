@@ -45,19 +45,25 @@ def ghl(method, path, body=None):
     with urllib.request.urlopen(req, timeout=10) as r:
         return json.load(r)
 
+def find_contact(email):
+    query = urllib.parse.urlencode(
+        {"locationId": os.environ.get("GHL_LOCATION_ID", ""), "email": email})
+    data = ghl("GET", "/contacts/search/duplicate?" + query)
+    contact = (data.get("contact", data) if isinstance(data, dict) else None) or {}
+    return contact if str(contact.get("email", "")).lower() == email else {}
+
+def full_name(contact):
+    name = " ".join(str(contact.get(k) or "") for k in ("firstName", "lastName")).strip()
+    return " ".join((name or str(contact.get("name") or "")).split())[:80]
+
 def lookup(email, max_age=300):
     """Returns (plan, contact_id). plan is None if she is not a current member."""
     hit = plans.get(email)
     if hit and time.time() - hit[0] < max_age:
         return hit[1], hit[2]
-    query = urllib.parse.urlencode(
-        {"locationId": os.environ.get("GHL_LOCATION_ID", ""), "email": email})
-    data = ghl("GET", "/contacts/search/duplicate?" + query)
-    contact = (data.get("contact", data) if isinstance(data, dict) else None) or {}
-    plan = None
-    if str(contact.get("email", "")).lower() == email:
-        tags = {str(x).strip().lower() for x in contact.get("tags") or []}
-        plan = next((p for p, tag in TAGS.items() if tag in tags), None)
+    contact = find_contact(email)
+    tags = {str(x).strip().lower() for x in contact.get("tags") or []}
+    plan = next((p for p, tag in TAGS.items() if tag in tags), None)
     plans[email] = (time.time(), plan, contact.get("id"))
     return plan, contact.get("id")
 
@@ -99,7 +105,8 @@ def may_send(email):
 @app.post("/request-link")
 def request_link():
     email = request.form.get("email", "").strip().lower()[:200]
-    base = os.environ.get("RENDER_EXTERNAL_URL", "")  # never trust the Host header
+    # Never trust the Host header. APP_URL is the custom domain, once there is one.
+    base = (os.environ.get("APP_URL") or os.environ.get("RENDER_EXTERNAL_URL", "")).strip().rstrip("/")
     if SECRET and base and re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email) and may_send(email):
         try:
             plan, contact_id = lookup(email, max_age=0)
@@ -181,16 +188,14 @@ def get_help():
         return jsonify(error="We've got your messages. We'll be in touch soon."), 429
     try:
         support = os.environ.get("SUPPORT_EMAIL", "").strip().lower()
-        query = urllib.parse.urlencode(
-            {"locationId": os.environ.get("GHL_LOCATION_ID", ""), "email": support})
-        data = ghl("GET", "/contacts/search/duplicate?" + query)
-        contact = data.get("contact", data) or {}
-        if not support or str(contact.get("email", "")).lower() != support:
+        contact = find_contact(support) if support else {}
+        if not contact:
             raise RuntimeError("SUPPORT_EMAIL is not a contact in this sub-account")
+        name = full_name(find_contact(email)) or "Name not on file"
         ghl("POST", "/conversations/messages", {
             "type": "Email", "contactId": contact["id"], "status": "pending",
-            "subject": f"Pink Mini Sites help ({plan.title()}): {email}",
-            "html": f"<p><b>From:</b> {escape(email)} ({plan.title()})</p>"
+            "subject": f"Pink Mini Sites help ({plan.title()}): {name}",
+            "html": f"<p><b>From:</b> {escape(name)}<br><b>Email:</b> {escape(email)}<br><b>Plan:</b> {plan.title()}</p>"
                     f"<p>{escape(text).replace(chr(10), '<br>')}</p>"
                     "<p>Reply to the member at the email above, not to this message.</p>"})
     except Exception:
