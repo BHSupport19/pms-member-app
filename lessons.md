@@ -1361,7 +1361,7 @@ This is one of your easiest lead magnets to get people saying yes.
 ### **Goal**
 
 Help potential leads understand what their skin actually needs through a
-personalized skin scan experience---without the high spa price tag.
+personalized skin scan experience---right from their couch.
 
 This lead magnet works well for people who feel overwhelmed by skincare,
 are tired of wasting money on products that don't work, or want
@@ -1369,8 +1369,7 @@ personalized recommendations before making another purchase.
 
 ### **What It Does**
 
-Many med spas and skincare clinics charge $100–$**300+** for skin scans
-and consultations.
+Get a spa-style skin analysis right from your couch.
 
 Your Skin Analyzer gives leads access to valuable skin insights for
 free.
@@ -1425,8 +1424,7 @@ Your follow-up can include:
 
 ### **Post Idea #1: Premium Hook**
 
-*\"Many spas charge* $100–$*300 for skin scans... and I'm giving you
-access to one for free.\"*
+*\"Get a spa-style skin analysis right from your couch. And it's free.\"*
 
 CTA:\
 Try my complimentary skin scan.
@@ -1456,7 +1454,7 @@ Try yours here.
 
 ## **Instagram Stories**
 
--   "Would you pay \$300 for a skin scan?" poll
+-   "Have you ever had a skin scan?" poll
 
 -   share your own scan results
 
@@ -1486,8 +1484,7 @@ Perfect when someone says:
 Script:
 
 *\"I actually offer a complimentary skin scan that helps identify what
-your skin may need---and people often pay hundreds for this type of
-service at spas. Want me to send it to you?\"*
+your skin may need. It's a spa-style skin analysis right from your couch. Want me to send it to you?\"*
 
 # **Follow-Up Opportunities**
 
@@ -2270,7 +2267,7 @@ real answers about what their skin actually needs.
 
 ### **What It Does**
 
-Many med spas charge $100–$**300+** for skin scans and consultations.
+Get a spa-style skin analysis right from your couch.
 
 Your automated Skin Analyzer creates a premium experience by allowing
 leads to:
@@ -2341,8 +2338,7 @@ By the time they reach you---they're often warmer and more ready to buy.
 
 ### **Post Idea #1: Premium Hook**
 
-*\"People pay hundreds for skin scans at med spas...and I'm giving you
-access to one for free.\"*
+*\"Get a spa-style skin analysis right from your couch. And it's free.\"*
 
 CTA:\
 Try my free skin scan.
@@ -3571,3 +3567,1207 @@ frustrated by foundation shopping. This one converts well because it
 solves a very clear buying problem while your automation keeps the
 conversation moving.
 
+# Texts the automation sends on its own
+
+Perfect Coverage Quiz**
+
+Tag: pink mini site color lead**
+
+**
+
+**How it works:**
+
+  - Customer takes the quiz
+  - Backend determines CC, Luminous, or Matte
+  - They instantly receive a warm text *with their result explained*
+  - A 5-message nurture sequence begins
+  - Messages guide them toward shade matching or booking a consult
+  - Consultant continues the convo naturally
+
+**✔ OPTION 1 — CC CREAM RESULT**
+
+TEXT 1 — Immediately After Submission (CC Cream)
+
+Hey {{contact.first_name}}! 💖 I just reviewed your Perfect Coverage Quiz, and based on your answers you’re definitely a CC Cream girlie! It gives that natural, fresh, “your skin but better” look — quick, lightweight, and super easy for everyday wear.
+
+If you want, I can help you find your perfect shade or even send a couple options your way. Just let me know! ✨
+
+**✔ OPTION 2 — LUMINOUS 3D RESULT**
+
+TEXT 1 — Immediately After Submission (Luminous)
+
+Your results are in, {{contact.first_name}}! ✨ You’re a match for the Luminous 3D Foundation — it gives that hydrated, glowing finish that looks so soft and radiant on the skin.
+
+If you’d like, I can help you figure out your perfect shade or walk you through a couple options that would match beautifully. Just say the word. 💖
+
+**✔ OPTION 3 — MATTE 3D RESULT**
+
+TEXT 1 — Immediately After Submission (Matte)
+
+Hey {{contact.first_name}}! 😍 Your quiz results are in — and you’re a perfect match for Matte 3D Foundation. It gives that smooth, shine-free, all-day finish that stays put no matter what.
+
+If you want help choosing your shade (or seeing a couple options), I can totally walk you through it. You’ll look flawless!
+
+**TEXT 2 — If No Response (24 hrs later)**
+
+Hi {{contact.first_name}}! ✨
+
+Just checking in! Did you want help finding your perfect foundation shade? Matching coverage is step one, but getting the right shade makes the biggest difference.
+
+If you want, I can guide you through it or send a couple sample options. Totally up to you! 💕
+
+**TEXT 3 — If No Response (48 hrs later)**
+
+Your quiz actually gave me great insight into what your skin prefers — and I already have a couple shade ideas in mind that would look amazing on you. It’s so much easier when we walk through it together because then we can narrow it down really quickly.
+
+If you want to see your best shade options, you can grab a quick spot here:
+
+👉 {{booking_link}}
+
+ **TEXT 4 — If No Response (3–4 days later)**
+
+Hey {{contact.first_name}}! 💛
+
+Just popping in again — your foundation results gave me such a clear direction, and I’d love to help you finish the process with a shade that feels effortless and confidence-boosting.
+
+It’s super quick and relaxed. If you want to chat through it, here’s the link:
+
+👉 {{booking_link}}
+
+**TEXT 5 — Final Follow-Up (3 days later)**
+
+Last little reminder, {{contact.first_name}}! 💕
+
+Your Perfect Coverage results are saved on my side, and I’d really love to help you find your exact shade match. It makes such a difference once you see everything together.
+
+Here’s my link to grab a quick consult:
+
+👉 {{booking_link}}
+
+Or you can just reply and I’ll walk you through it. ✨
+
+=== makeup-drawer|basic ===
+#### **Simplify Your Makeup Drawer**
+
+Goal:
+
+To grow your email/text list by offering a decluttering + capsule makeup guide that gives instant value and opens the door to a future consult.
+
+**Hook**
+
+  - Ready to simplify your makeup drawer? Grab your free guide to a timeless, clutter-free routine.
+  - Tired of digging through products you don’t even use? This guide will help you create a simple, everyday routine you’ll actually love.
+  - Say goodbye to overwhelm — and hello to a makeup routine that fits your life.
+
+**Description**
+
+  - **Short Version:****
+    **Learn how to declutter your makeup drawer and build a simple, timeless routine with products that truly work for you.
+  - **Long Version:****
+    **Inside this guide, you’ll find the *five steps* to simplifying your makeup drawer — from choosing the right shades to switching to one palette to knowing when to refresh your products.
+     This value-packed download will help you create your own capsule makeup routine that feels easy, fresh, and confidence-boosting.
+
+Thank-you message after they submit:
+Your download is ready, beautiful! Click below to start simplifying your makeup drawer today. 💖
+
+=== makeup-drawer|plus ===
+#### **Simplify Your Makeup Drawer**
+
+Goal:
+
+To grow your email/text list by offering a decluttering + capsule makeup guide that gives instant value and opens the door to a future consult.
+
+**Hook**
+
+  - Ready to simplify your makeup drawer? Grab your free guide to a timeless, clutter-free routine.
+  - Tired of digging through products you don’t even use? This guide will help you create a simple, everyday routine you’ll actually love.
+  - Say goodbye to overwhelm — and hello to a makeup routine that fits your life.
+
+**Description**
+
+  - **Short Version:****
+    **Learn how to declutter your makeup drawer and build a simple, timeless routine with products that truly work for you.
+  - **Long Version:****
+    **Inside this guide, you’ll find the *five steps* to simplifying your makeup drawer — from choosing the right shades to switching to one palette to knowing when to refresh your products.
+     This value-packed download will help you create your own capsule makeup routine that feels easy, fresh, and confidence-boosting.
+
+**Submit “Thank You” Message**
+
+  - **Submission with Automation Texting Delivery:** Yay! I just sent your Simplify Your Makeup Drawer guide to your phone 💖 If it doesn’t show up, reply MAKEUP and I’ll resend it!
+  - **Submission for Direct Delivery / No Automation:** Your download is ready, beautiful! Click below to start simplifying your makeup drawer today. 💖
+
+# Texts the automation sends on its own
+
+5 Ways to Simplify Your Makeup** Tag: pink mini site color lead
+
+**How It Works**
+
+**TEXT 1 — Immediately After Submission**
+
+Hey {{contact.first_name}}! 💕 It’s {{your_name}}! Here’s your *Simplify Your Makeup Drawer* guide 🎁
+ {{direct_link_to_PDF}}
+
+These 5 steps will help you declutter and create your capsule makeup wardrobe!
+
+Can’t wait to hear what you think!
+
+**TEXT 2 — If no response (24 hours later)**
+
+Hey {{contact.first_name}}! Did you get a chance to peek at your guide yet? 💕
+
+Most people are shocked how much faster they can get ready when they follow Step 3 👀
+
+Would you want to walk through finding your perfect shades?
+
+**TEXT 3 – If no response (48 hours later)**
+
+Hey girl! When you simplify your makeup drawer, it’s not just about saving space — it actually helps your skin, too!
+
+Using fewer (but right) products keeps your skin happier and your routine lighter ✨
+
+Want me to help you find your capsule colors? 💕
+
+**TEXT 4 – If no response (4 days later)**
+
+Hey {{contact.first_name}}, I’ve been helping lots of women simplify their makeup routines this week and kept thinking of you! 💕
+
+I’d love to help you do the same! Want me to send you my booking link for a free color match session?
+
+Just reply **YES** and I’ll text it right over 📲
+
+**TEXT 5 – Final Friendly Reminder (7 days later)**
+
+Hey NAME, just checking in one last time. Are you interested in a free color match session?
+
+ It’s quick, fun, and we’ll create your capsule makeup look together — in-person or virtual!
+
+Just reply **MATCH** to grab your spot 💕
+
+=== free-samples|basic ===
+#### **Free Samples**
+
+**Hook**
+
+  - Want free beauty samples? I’ve got a little something just for you! 💖✨
+  - Snag a free, personalized sample—picked just for your skin and beauty goals.
+  - Your glow-up starts here! Grab a free beauty sample tailored to what your skin is craving.
+  - Try-before-you-buy—let me create a custom sample bundle based on your skin, style, and routine.
+
+**Description**
+
+  - **Short Version:****
+    **Request a free beauty sample! Tell me a little bit about your skin + preferences and I’ll match you with the perfect product to try.
+  - **Long Version:****
+    **I love spoiling my customers! Fill out this quick form to request your free beauty sample. I’ll personalize your recommendation so you can try a product that actually fits your skin, style, and goals. Your sample could be skincare, makeup, or a pampering favorite—depending on what you’re looking for. 💕
+
+Thank-you message after they submit:
+Your request is in, beautiful! I’ll connect with you shortly! 💖
+
+=== free-samples|plus ===
+#### **Free Samples**
+
+**Hook**
+
+  - Want free beauty samples? I’ve got a little something just for you! 💖✨
+  - Snag a free, personalized sample—picked just for your skin and beauty goals.
+  - Your glow-up starts here! Grab a free beauty sample tailored to what your skin is craving.
+  - Try-before-you-buy—let me create a custom sample bundle based on your skin, style, and routine.
+
+**Description**
+
+  - **Short Version:****
+    **Request a free beauty sample! Tell me a little bit about your skin + preferences and I’ll match you with the perfect product to try.
+  - **Long Version:****
+    **I love spoiling my customers! Fill out this quick form to request your free beauty sample. I’ll personalize your recommendation so you can try a product that actually fits your skin, style, and goals. Your sample could be skincare, makeup, or a pampering favorite—depending on what you’re looking for. 💕
+
+**Submit “Thank You” Message**
+
+  - **Submission with Automation Texting Delivery:** Yay! I just received your sample request 💖 I’ll text you shortly to get everything finalized!
+  - **Submission for Direct Delivery / No Automation:** Your request is in, beautiful! I’ll connect with you shortly! 💖
+
+# Texts the automation sends on its own
+
+Right away:
+Hi {{contact.first_name}}! 💕 It's {{user.name}}! I got your request and your sample is going in the mail. I'd love to do a quick session with you while you try it. Want to grab a time? [your booking link]
+
+About a week later, if not booked:
+Hey {{contact.first_name}}! Your sample should be there by now. Did it make it? Let's try it together, in person or virtual: [your booking link]
+
+A few days after that, if not booked:
+Hi {{contact.first_name}}! Just checking in one more time. I'd love to hear what you think of your sample and help you find your match. Here's my link: [your booking link]
+
+=== birthday-club|basic ===
+#### **Birthday Club**
+
+**Hook**
+
+  - Join my Birthday Club and get a special treat during your birthday month! 🎉💖
+  - Become a Birthday Club VIP! Exclusive gifts, surprise perks, and a special birthday treat just for you.
+  - Your birthday deserves a beauty glow-up! Join the Birthday Club for a sweet little surprise.
+
+**Description**
+
+  - **Short Version:****
+    **Join my Birthday Club to receive a special birthday treat, exclusive perks, and a fun surprise during your birthday month!
+  - **Long Version:****
+    **I love celebrating YOU! Join my Birthday Club and I’ll send you a birthday treat during your birthday month — plus a sweet little perk you won’t want to miss. Whether it’s a discount, a surprise sample, or a fun birthday message… you’ll feel the love. Drop your info below so I know when to send your surprise!
+
+Thank-you message after they submit:
+You’re in, beautiful! Can’t wait to celebrate YOU! 💖
+
+=== birthday-club|plus ===
+#### **Birthday Club**
+
+**Hook**
+
+  - Join my Birthday Club and get a special treat during your birthday month! 🎉💖
+  - Become a Birthday Club VIP! Exclusive gifts, surprise perks, and a special birthday treat just for you.
+  - Your birthday deserves a beauty glow-up! Join the Birthday Club for a sweet little surprise.
+
+**Description**
+
+  - **Short Version:****
+    **Join my Birthday Club to receive a special birthday treat, exclusive perks, and a fun surprise during your birthday month!
+  - **Long Version:****
+    **I love celebrating YOU! Join my Birthday Club and I’ll send you a birthday treat during your birthday month — plus a sweet little perk you won’t want to miss. Whether it’s a discount, a surprise sample, or a fun birthday message… you’ll feel the love. Drop your info below so I know when to send your surprise!
+
+**Submit “Thank You” Message**
+
+  - **Submission with Automation Texting Delivery:** Yay! You’re officially in the Birthday Club 🎉💖 I’ll text you during your birthday month with your special treat!
+  - **Submission for Direct Delivery / No Automation:** You’re in, beautiful! Can’t wait to celebrate YOU! 💖
+
+# Texts the automation sends on its own
+
+Birthday Club**
+
+  - Tag: pink mini site birthday club
+
+**Confirmation After They Join**
+
+Hey {{contact.first_name}}! 🎉💖
+You’re officially in the Birthday Club — which means when your special month rolls around, I’ll send you a little treat to celebrate YOU!
+ I’m glad you joined… everyone deserves a fun birthday surprise. 🥳✨
+
+**Day of Message**
+
+Happiest Birthday, {{contact.first_name}}!! 🎉🎉
+
+I hope today feels magical, peaceful, and full of love.
+
+Your birthday treat is waiting whenever you’re ready!
+
+=== mascara-club|basic ===
+#### **Mascara Club**
+
+Goal:
+
+**Hook**
+
+  - Ready for fabulous lashes all year long? Join my Mascara Club! ✨
+  - Fresh mascara every 2–3 months + members-only perks.
+  - Mascara should be replaced every 2–3 months — and I’ve made it easier than ever.
+
+**Description**
+
+  - **Short Version:****
+    **Join my Mascara Club for exclusive perks, tips, and surprise treats that keep your lashes looking fabulous all year long.
+  - **Long Version:****
+    **Mascara should be replaced every 2–3 months — and I’ve made it easier than ever.
+     Join the Mascara Club and you’ll get:
+     • A fresh mascara every 2 or 3 months (your choice!)
+     • Exclusive lash tips + member-only perks
+     • Surprise treats along the way
+     • Skip anytime — no pressure
+     • A text reminder when your new mascara is ready
+  - Drop your phone number below and I’ll add you to the club!
+
+Thank-you message after they submit:
+You’re in, beautiful! 💖
+
+#### Mascara Club
+
+Hook
+
+  - Give your lashes the VIP treatment! Join my Mascara Club and never run out of your favorite mascara again. 😍✨
+  - Say goodbye to old, dried-out mascara! Join my Mascara Club and keep your lashes happy, healthy, and gorgeous all year long. 💖
+  - Healthy lashes start with fresh mascara! Join the Mascara Club and get a new tube delivered every 2–3 months.
+
+Description
+
+  - Short Version:
+    Join my Mascara Club to get a fresh mascara delivered every 2–3 months! Keep your lashes clean, healthy, and fabulous — with zero effort.
+  - Long Version:
+    Welcome to the easiest beauty upgrade ever! When you join my Mascara Club, you’ll automatically receive a brand-new mascara every 2–3 months — right when your old one needs to be replaced.
+     No more guessing. No more clumpy or dried-out formulas. Just healthy, fluttery lashes all year long.
+     Plus, you can skip, pause, or switch formulas anytime. Your lashes are going to LOVE this! 😍✨
+
+Thank-you message after they submit:
+You're in, beautiful! 💖
+
+Mascara ships automatically every 2 or 3 months. Members can skip or pause.
+
+=== mascara-club|plus ===
+#### **Mascara Club**
+
+Goal:
+
+**Hook**
+
+  - Ready for fabulous lashes all year long? Join my Mascara Club! ✨
+  - Fresh mascara every 2–3 months + members-only perks.
+  - Mascara should be replaced every 2–3 months — and I’ve made it easier than ever.
+
+**Description**
+
+  - **Short Version:****
+    **Join my Mascara Club for exclusive perks, tips, and surprise treats that keep your lashes looking fabulous all year long.
+  - **Long Version:****
+    **Mascara should be replaced every 2–3 months — and I’ve made it easier than ever.
+     Join the Mascara Club and you’ll get:
+     • A fresh mascara every 2 or 3 months (your choice!)
+     • Exclusive lash tips + member-only perks
+     • Surprise treats along the way
+     • Skip anytime — no pressure
+     • A text reminder when your new mascara is ready
+  - Drop your phone number below and I’ll add you to the club!
+
+**Submit “Thank You” Message**
+
+  - **Submission with Automation Texting Delivery:** Yay! You’re officially in the Mascara Club 💖 I’ll text you all the perks, reminders, and fun surprises soon!
+  - **Submission for Direct Delivery / No Automation: You’re in, beautiful! 💖**
+
+#### **Mascara Club**
+
+**Hook**
+
+  - Give your lashes the VIP treatment! Join my Mascara Club and never run out of your favorite mascara again. 😍✨
+  - Say goodbye to old, dried-out mascara! Join my Mascara Club and keep your lashes happy, healthy, and gorgeous all year long. 💖
+  - Healthy lashes start with fresh mascara! Join the Mascara Club and get a new tube delivered every 2–3 months.
+
+**Description**
+
+  - **Short Version:****
+    **Join my Mascara Club to get a fresh mascara delivered every 2–3 months! Keep your lashes clean, healthy, and fabulous — with zero effort.
+  - **Long Version:****
+    **Welcome to the easiest beauty upgrade ever! When you join my Mascara Club, you’ll automatically receive a brand-new mascara every 2–3 months — right when your old one needs to be replaced.
+     No more guessing. No more clumpy or dried-out formulas. Just healthy, fluttery lashes all year long.
+     Plus, you can skip, pause, or switch formulas anytime. Your lashes are going to LOVE this! 😍✨
+
+**Submit “Thank You” Message**
+
+
+# Texts the automation sends on its own
+
+Mascara Club**
+
+  - Tag: pink mini site mascara cub
+
+**Confirmation After They Join**
+
+Hey {{contact.first_name}}! 💖
+
+Welcome to the Mascara Club!! 🎉 I’m so excited you joined — your lashes are officially on a VIP plan now.
+
+You’ll get a fresh mascara automatically every 2 (or 3!) months so your lashes stay healthy, fluttery, and bacteria-free.
+
+I’ll send you a reminder before your next one ships… and you can always skip, pause, or switch it up anytime. You’re all set! 😘✨
+
+**Renewal Reminder (2 or 3 months later)**
+
+Hey {{contact.first_name}}! 👋
+
+It’s been {{interval}} since your last mascara — and you know what that means… lash refresh time! 😍
+
+Want me to get your next one shipped out?
+
+Just reply YES and I’ll take care of everything. 🎉💖
+
+Mascara ships automatically every 2 or 3 months. Members can skip or pause.
+
+=== lip-kit|basic ===
+#### **Listen for a Lipgloss / Lipkit**
+
+**Hook**
+
+  - Watch the video, complete the form, and get a FREE lip kit! 💄✨
+  - Curious about the business side of Mary Kay? Watch this quick video and snag a free lip gloss as a thank-you!
+  - Thinking about earning extra income? Watch this short video and get a free lip treat as my gift.
+
+**Description**
+
+  - **Short Version:****
+    **Watch this short video to learn about the Mary Kay business opportunity. Complete the form + schedule a call, and I’ll send you a free lip kit as a thank-you!
+  - **Long Version:****
+    **Thinking about earning extra income? Want something flexible, fun, and completely yours?
+     Watch this short video to see what the Mary Kay business opportunity is all about — the perks, flexibility, community, and how you can fit it into your life.
+     After you watch, complete the quick form and schedule your call. I’ll send you a FREE lip kit (or lip gloss) as a thank-you for your time. 💋
+     There’s no pressure — just info, conversation, and a fun little gift!
+
+Thank-you message after they submit:
+You’re all set, beautiful! Click below to schedule your call and claim your free lip kit.
+
+=== lip-kit|plus ===
+#### **Listen for a Lipgloss / Lipkit**
+
+**Hook**
+
+  - Watch the video, complete the form, and get a FREE lip kit! 💄✨
+  - Curious about the business side of Mary Kay? Watch this quick video and snag a free lip gloss as a thank-you!
+  - Thinking about earning extra income? Watch this short video and get a free lip treat as my gift.
+
+**Description**
+
+  - **Short Version:****
+    **Watch this short video to learn about the Mary Kay business opportunity. Complete the form + schedule a call, and I’ll send you a free lip kit as a thank-you!
+  - **Long Version:****
+    **Thinking about earning extra income? Want something flexible, fun, and completely yours?
+     Watch this short video to see what the Mary Kay business opportunity is all about — the perks, flexibility, community, and how you can fit it into your life.
+     After you watch, complete the quick form and schedule your call. I’ll send you a FREE lip kit (or lip gloss) as a thank-you for your time. 💋
+     There’s no pressure — just info, conversation, and a fun little gift!
+
+**Submit “Thank You” Message**
+
+  - **Submission with Automation Texting Delivery:** Yay! I got your form 💖 I’ll reach out via text with more details!
+  - **Submission for Direct Delivery / No Automation:** You’re all set, beautiful! Click below to schedule your call and claim your free lip kit.
+
+=== color-mistakes|basic ===
+### **4 Color Mistakes That Age You Instantly (And How to Fix Them)**
+
+**Purpose**
+
+This lead magnet is designed to help customers identify simple makeup and color mistakes that may be unintentionally making them look tired, dull, or older.
+
+It positions the customer to say:
+ ✨ “Okay wait… I think I’ve definitely been doing this.”
+
+And it positions the consultant as:
+ ✨ “The expert who knows how to make makeup actually work for me.”
+
+### **Hook**
+
+✨ Your makeup products might not be the problem… your colors might be.
+
+✨ These 4 simple color mistakes could be making you look more tired without you even realizing it.
+
+✨ The right shades can make you look brighter, softer, more rested, and more put together — instantly.
+
+### **Description**
+
+#### **Short Version:**
+
+Learn the 4 common makeup and color mistakes that may be washing you out — and simple ways to fix them for a brighter, more flattering look.
+
+#### **Long Version:**
+
+Ever buy a lipstick everyone raves about… only to hate it on yourself?
+
+Or feel like your makeup always looks “almost right” but something still feels off?
+
+This guide breaks down 4 common color mistakes that can unintentionally age your features and make your makeup feel disconnected.
+
+Inside, you’ll learn:
+ • How undertones affect foundation matching
+ • Why certain lip colors drain your complexion
+ • How harsh eye colors can overpower your features
+ • Why your makeup colors may not be working together
+ • Simple adjustments that instantly create a softer, more cohesive look
+
+Sometimes the issue isn’t your makeup technique — it’s simply wearing colors that fight against your natural features.
+
+=== color-mistakes|plus ===
+### **4 Color Mistakes That Age You Instantly (And How to Fix Them)**
+
+**Purpose**
+
+This lead magnet is designed to help customers identify simple makeup and color mistakes that may be unintentionally making them look tired, dull, or older.
+
+It positions the customer to say:
+ ✨ “Okay wait… I think I’ve definitely been doing this.”
+
+And it positions the consultant as:
+ ✨ “The expert who knows how to make makeup actually work for me.”
+
+### **Hook**
+
+✨ Your makeup products might not be the problem… your colors might be.
+
+✨ These 4 simple color mistakes could be making you look more tired without you even realizing it.
+
+✨ The right shades can make you look brighter, softer, more rested, and more put together — instantly.
+
+### **Description**
+
+#### **Short Version:**
+
+Learn the 4 common makeup and color mistakes that may be washing you out — and simple ways to fix them for a brighter, more flattering look.
+
+#### **Long Version:**
+
+Ever buy a lipstick everyone raves about… only to hate it on yourself?
+
+Or feel like your makeup always looks “almost right” but something still feels off?
+
+This guide breaks down 4 common color mistakes that can unintentionally age your features and make your makeup feel disconnected.
+
+Inside, you’ll learn:
+ • How undertones affect foundation matching
+ • Why certain lip colors drain your complexion
+ • How harsh eye colors can overpower your features
+ • Why your makeup colors may not be working together
+ • Simple adjustments that instantly create a softer, more cohesive look
+
+Sometimes the issue isn’t your makeup technique — it’s simply wearing colors that fight against your natural features.
+
+### **Submit “Thank You” Message**
+
+#### **Submission with Automation Texting Delivery:**
+
+Yay! 💕 I just sent your *4 Color Mistakes That Age You Instantly* guide to your phone!
+
+Get ready for a few “OH MY GOSH… that’s me” moments 😂✨
+
+If it doesn’t come through, reply COLOR and I’ll resend it!
+
+# Texts the automation sends on its own
+
+4 Mistakes that Age You Instantly**
+
+### TEXT 1: Immediately After Download
+
+Hey {{contact.first_name}} 💕 I saw you grabbed my *4 Color Mistakes That Age You Instantly* guide!
+
+I’m excited for you to read it because most women realize they’re only a couple small color tweaks away from looking way more refreshed.
+
+Once you look through it, I would love to know which mistake do you think you struggle with most?
+
+1️⃣ foundation
+
+ 2️⃣ lips
+ 3️⃣ eyes
+ 4️⃣ colors not working together
+
+Let me know, and I might be able to help you with it.
+
+### TEXT 2: 24 Hours Later
+
+Hi NAME,
+
+Have you ever bought a shirt or lipstick or eyeshadow because it looked amazing on someone else… and then hated it on yourself?
+
+That’s usually one of the biggest signs your personal color palette may be different than what you’ve been shopping for.
+
+Have you had a color analysis session before?
+
+### TEXT 3: 48 Hours Later
+
+Hi NAME, 💕
+
+I had a client recently who had been wearing the same lip color for years. She loved it on the woman who recommended it — but something always felt *off* when she wore it herself.
+
+One session later, she realized she had been wearing a warm-toned lip in a cool-toned face. One swap and she looked completely different.
+
+That's the kind of thing color analysis catches in minutes. If you've ever felt like something is *almost* working but not quite — that's usually why.
+
+I'd love to help you figure it out. Want to know what my sessions look like?
+
+### TEXT 4: 3 Days Later
+
+Hey NAME! I was thinking about you today and wanted to send over some details for a color analysis session. 💕
+
+During a session, I can help you figure out:
+
+✨ best makeup shades
+ ✨ best clothing colors
+ ✨ metals/jewelry tones
+ ✨ what colors to avoid
+ ✨ how to stop wasting money on products that don’t work
+
+It takes so much guesswork out of shopping and getting ready.
+
+Would you be interested in getting something scheduled?
+
+### TEXT 5: Final Follow-Up (2–3 Days Later)
+
+Last one from me for now 😄 If your makeup has ever felt "almost right" but something still feels off… this is exactly what color analysis helps solve. Once you know your best shades, you'll shop smarter and get ready faster — and truly just *feel* more like yourself. Whenever you're ready, just reply COLOR and I'll send over the details 💕
+
+=== color-tired|basic ===
+**Why Some Colors Make You Look Tired (And Others Make You Glow)**
+
+**Purpose**
+
+This lead magnet is designed to help customers realize that the colors they wear every day may be affecting how bright, rested, and confident they look.
+
+It positions the customer to say:
+
+✨ “Wait… this actually explains why some makeup/colors never work for me.”
+
+And it positions the consultant as:
+
+✨ “The expert who helps me understand what actually looks good on me.”
+
+**Hook**
+
+✨ Ever wonder why some colors make you look exhausted… while others make you glow instantly?
+
+✨ Your best colors can make you look brighter, more awake, and more confident — without wearing more makeup.
+
+✨ The right colors don’t just look pretty… they change your whole face.
+
+**Description**
+
+  - Short Version: Discover why certain makeup and clothing colors may be washing you out — and learn how to identify the shades that naturally make you glow.
+  - Long Version: Have you ever tried a lipstick, shirt, or makeup look that looked amazing on someone else… but somehow felt “off” on you?
+
+This guide helps you understand why.
+
+Inside, you’ll learn:
+
+• Why undertones matter more than you think
+
+• How bright vs. soft colors affect your features
+
+• Why some colors make you look tired while others make you glow
+
+• How makeup shades impact your overall look
+
+• Simple ways to start identifying your best colors
+
+This is your first step toward understanding the colors that naturally complement YOU. ✨
+
+=== color-tired|plus ===
+**Why Some Colors Make You Look Tired (And Others Make You Glow)**
+
+**Purpose**
+
+This lead magnet is designed to help customers realize that the colors they wear every day may be affecting how bright, rested, and confident they look.
+
+It positions the customer to say:
+
+✨ “Wait… this actually explains why some makeup/colors never work for me.”
+
+And it positions the consultant as:
+
+✨ “The expert who helps me understand what actually looks good on me.”
+
+**Hook**
+
+✨ Ever wonder why some colors make you look exhausted… while others make you glow instantly?
+
+✨ Your best colors can make you look brighter, more awake, and more confident — without wearing more makeup.
+
+✨ The right colors don’t just look pretty… they change your whole face.
+
+**Description**
+
+  - Short Version: Discover why certain makeup and clothing colors may be washing you out — and learn how to identify the shades that naturally make you glow.
+  - Long Version: Have you ever tried a lipstick, shirt, or makeup look that looked amazing on someone else… but somehow felt “off” on you?
+
+This guide helps you understand why.
+
+Inside, you’ll learn:
+
+• Why undertones matter more than you think
+
+• How bright vs. soft colors affect your features
+
+• Why some colors make you look tired while others make you glow
+
+• How makeup shades impact your overall look
+
+• Simple ways to start identifying your best colors
+
+This is your first step toward understanding the colors that naturally complement YOU. ✨
+
+**Submit “Thank You” Message**
+
+Submission with Automation Texting Delivery:
+
+Yay! 💕 Your color guide is on the way to your phone!
+
+Get ready for a few “wait… this explains SO much” moments 😂✨
+
+If you don’t see it come through, reply GLOW and I’ll resend it!
+
+# Texts the automation sends on its own
+
+Why Some Colors Make You Look Tired (and Others Make You Glow)***
+
+### **TEXT 1: Immediately After Download**
+
+Hey {{contact.first_name}} 💕 I saw you grabbed my *Why Some Colors Make You Look Tired (and Others Make You Glow)* guide and I’m excited for you to read it.
+
+It’s so wild to me how much the right colors can change your whole face without needing more makeup.
+
+Have you ever noticed that for yourself? 😅
+
+### **TEXT 2: 24 Hours Later**
+
+Hi! Question for you:
+
+Do you feel like you naturally look better in:
+
+1️⃣ gold jewelry
+ 2️⃣ silver jewelry
+ 3️⃣ honestly…I have no clue 😂
+
+This is usually one of the easiest ways people start noticing their undertones.
+
+### **TEXT 3: 48 Hours Later**
+
+One thing people tell me all the time is:
+
+*"I just thought I looked tired all the time."*
+
+And then we figure out they’ve just been wearing colors that completely wash them out 😅
+
+The cool part? Once you know your best colors, shopping and getting ready gets SO much easier.
+
+Have you ever had a professional color analysis done before?
+
+### **TEXT 4: 3 Days Later**
+
+Hey there! I know this probably sounds dramatic…but knowing your best colors saves you from buying sooo many random lipsticks/shirts/makeup products that end up sitting in a drawer 🙃
+
+A color session helps you figure out:
+
+✨ best makeup shades
+ ✨ clothing colors
+ ✨ jewelry metals
+ ✨ what to skip shopping for
+
+Would you want me to send over what that looks like?
+
+### **TEXT 5: Final Follow-Up**
+
+Hey NAME!💕
+
+If you’ve ever felt like certain colors make you look tired and you can’t figure out why… this is exactly what color analysis helps with.
+
+And it’s truly such a confidence boost when you know exactly what works for you.
+
+Whenever you're ready, just reply COLOR and I'll send over the details about booking a session. 💕
+
+=== ai-foundation|basic ===
+#### **AI Foundation Tool**
+
+Goal:
+
+Use Mary Kay’s AI tool to help customers find their perfect shade, then tie it into either:
+
+✨ a coupon
+
+or
+
+✨ a bookable consult
+
+**Hook**
+
+  - Discover your perfect foundation shade in a wink with our AI-powered matching tool.
+  - No more “I hope this matches…” Get your perfect shade in seconds!
+  - Say goodbye to guessing! Find your perfect match using our AI Foundation Finder.
+
+**Description**
+
+  - **Short Version:****
+    **Use our AI-powered Foundation Finder to get your perfect shade match instantly! Then submit your results below for your exclusive perk.
+  - **Long Version:****
+    **The AI Foundation Finder scans your skin tone, depth, and undertone to give you a flawless foundation match in seconds.
+     Complete the two steps below to discover your perfect shade — and unlock a special offer just for you!
+
+✨ Step One — Take Your AI Scan
+
+Click the button below to open the Foundation Finder Tool.
+
+Upload a selfie and get your instant shade match!
+
+(Button: Take My AI Shade Match)
+
+✨ Step Two — Submit Your Results
+
+Upload a screenshot of your AI results and complete the form so I can send your exclusive perk!
+
+Thank-you message after they submit:
+Your match is in, beautiful!
+     Click below to book your free foundation consult to claim your perk. 💖
+
+=== ai-foundation|plus ===
+#### **AI Foundation Tool**
+
+Goal:
+
+Use Mary Kay’s AI tool to help customers find their perfect shade, then tie it into either:
+
+✨ a coupon automation
+
+or
+
+✨ a bookable consult
+
+**Hook**
+
+  - Discover your perfect foundation shade in a wink with our AI-powered matching tool.
+  - No more “I hope this matches…” Get your perfect shade in seconds!
+  - Say goodbye to guessing! Find your perfect match using our AI Foundation Finder.
+
+**Description**
+
+  - **Short Version:****
+    **Use our AI-powered Foundation Finder to get your perfect shade match instantly! Then submit your results below for your exclusive perk.
+  - **Long Version:****
+    **The AI Foundation Finder scans your skin tone, depth, and undertone to give you a flawless foundation match in seconds.
+     Complete the two steps below to discover your perfect shade — and unlock a special offer just for you!
+
+✨ Step One — Take Your AI Scan
+
+Click the button below to open the Foundation Finder Tool.
+
+Upload a selfie and get your instant shade match!
+
+(Button: Take My AI Shade Match)
+
+✨ Step Two — Submit Your Results
+
+Upload a screenshot of your AI results and complete the form so I can send your exclusive perk!
+
+**Submit “Thank You” Message**
+
+  - **Submission with Automation Texting Delivery:** Yay! I just received your AI Foundation Finder results 💖 I’ll text your special foundation coupon shortly!
+  - **Submission for Direct Delivery / No Automation:** Your match is in, beautiful!
+     Click below to book your free foundation consult to claim your perk. 💖
+
+# Texts the automation sends on its own
+
+AI Foundation Finder Tool** Tag: pink mini site color lead
+
+**How it works:**
+
+  - Customer uses the AI Foundation Finder Tool
+  - They submit their info on your mini site
+  - They automatically receive a coupon + thank-you text
+  - A 5-message nurturing sequence begins
+  - Messages encourage shade matching + booking support
+  - Consultant helps confirm the shade before they order
+  - Customer redeems coupon when ready
+
+**TEXT 1 — Immediately After Submission**
+
+Hey {{contact.first_name}}! 💖
+ Yay!! Thanks for trying out the Foundation Finder tool — isn’t it so cool how it reads your skin and gives you your closest matches?
+ Here’s a little thank-you from me! 🎉
+If you want help confirming the shades the tool recommended, I can set up a quick foundation matching consult! ✨
+
+**TEXT 2 — If no response (24 hrs later)**
+
+Hi {{contact.first_name}}! 🌸
+ Just checking in — did the tool give you a couple shade options? If you’re not totally sure which one fits you best, I can help you pick the perfect match.
+ Your coupon is still active, so if you want help choosing your shade (or grabbing your foundation + primer combo), I can walk you through it. 💕
+
+**TEXT 3 — If no response (48 hrs later)**
+
+One thing I love about the AI tool is that it gets you *so* close — and then a quick human check finishes the job. 🥰
+ If you want me to confirm your match before using your coupon, just send me a selfie facing a window. I can usually match you in under a minute!
+ And yes, your foundation deal is still waiting for you. ✨
+
+**TEXT 4 — If no response (3–4 days later)**
+
+Hey {{contact.first_name}}! 💛
+ Just a little reminder — your foundation coupon is still active for a short time. If you’re wanting a smoother application or longer wear, pairing it with a primer or brush makes the *biggest* difference.
+ If you want help picking your shade before you order, I’m happy to check it for you!
+
+**TEXT 5 — Final Follow-Up (3 days later)**
+
+Last little reminder about your foundation offer, {{contact.first_name}}! 💕
+ If you still want to use your [your discount] deal, just let me know which shade you’re leaning toward — or snap a quick selfie and I’ll match you before you buy.
+ I’m here whenever you’re ready! ✨
+
+Note: the coupon amount is different for every consultant. Use [your discount] unless she tells you hers.
+
+=== bridal|basic ===
+### **💍 Bridal Beauty Countdown (Bridal Skincare Lead Magnet)**
+
+#### **Your Wedding Day Glow Starts Here!**
+
+**Hook**
+
+  - You're planning your dream wedding. Let's plan your dream skin! Get your free Bridal Beauty Countdown and discover when to start prepping for your wedding day glow.
+  - Say YES to glowing skin! 💍 Your wedding day beauty prep starts long before you walk down the aisle. Grab your personalized Bridal Beauty Countdown!
+  - The dress. The flowers. The perfect glow. ✨ Don't forget your skin! Get your free Bridal Beauty Countdown and take the guesswork out of wedding day skincare.
+
+**Description**
+
+**Short Version:**
+
+Your wedding day glow starts here! Get your free Bridal Beauty Countdown, a simple skincare timeline to help you prepare your skin, feel confident, and look radiant when you say "I do!"
+
+**Long Version:**
+
+You've got the dress, the venue, and a million little details to plan. But have you thought about your wedding day skincare?
+
+Your Bridal Beauty Countdown makes it easy to prepare your skin for the big day without adding another stressful task to your wedding checklist.
+
+Inside your free guide, you'll discover:
+
+  - When to start preparing your skin before your wedding
+  - Simple skincare steps to help you achieve a healthy-looking glow
+  - How to build a consistent routine leading up to your big day
+  - Common bridal skincare mistakes to avoid
+  - Tips for keeping your skin looking its best as your wedding approaches
+
+Whether you're getting married in a few months or next year, it's never too early to start planning your glow!
+
+Because when your big day arrives, you deserve to feel just as beautiful as you look. 💕
+
+Thank-you message after they submit:
+Your wedding day glow starts here!
+
+Your Bridal Beauty Countdown is ready! Download your free guide below and start planning your skincare routine for the big day.
+
+Button: Download My Bridal Beauty Countdown
+
+=== bridal|plus ===
+### **💍 Bridal Beauty Countdown (Bridal Skincare Lead Magnet)**
+
+#### **Your Wedding Day Glow Starts Here!**
+
+**Hook**
+
+  - You're planning your dream wedding. Let's plan your dream skin! Get your free Bridal Beauty Countdown and discover when to start prepping for your wedding day glow.
+  - Say YES to glowing skin! 💍 Your wedding day beauty prep starts long before you walk down the aisle. Grab your personalized Bridal Beauty Countdown!
+  - The dress. The flowers. The perfect glow. ✨ Don't forget your skin! Get your free Bridal Beauty Countdown and take the guesswork out of wedding day skincare.
+
+**Description**
+
+**Short Version:**
+
+Your wedding day glow starts here! Get your free Bridal Beauty Countdown, a simple skincare timeline to help you prepare your skin, feel confident, and look radiant when you say "I do!"
+
+**Long Version:**
+
+You've got the dress, the venue, and a million little details to plan. But have you thought about your wedding day skincare?
+
+Your Bridal Beauty Countdown makes it easy to prepare your skin for the big day without adding another stressful task to your wedding checklist.
+
+Inside your free guide, you'll discover:
+
+  - When to start preparing your skin before your wedding
+  - Simple skincare steps to help you achieve a healthy-looking glow
+  - How to build a consistent routine leading up to your big day
+  - Common bridal skincare mistakes to avoid
+  - Tips for keeping your skin looking its best as your wedding approaches
+
+Whether you're getting married in a few months or next year, it's never too early to start planning your glow!
+
+Because when your big day arrives, you deserve to feel just as beautiful as you look. 💕
+
+**Submit "Thank You" Message**
+
+**Submission with Automation Texting Delivery:**
+
+You're one step closer to your wedding day glow! 💍
+
+I've just sent your Bridal Beauty Countdown to your phone so you can start preparing your skin for the big day.
+
+Keep an eye out for a few helpful bridal beauty tips from me as your wedding gets closer!
+
+**Submission without Automation:**
+
+Your wedding day glow starts here!
+
+Your Bridal Beauty Countdown is ready! Download your free guide below and start planning your skincare routine for the big day.
+
+Button: Download My Bridal Beauty Countdown
+
+# Texts the automation sends on its own
+
+Immediately after signing up:
+Hi {{contact.first_name}}! 💕 It's {{user.name}}! I'm so excited to help you get your skin wedding-day ready! Your Bridal Beauty Countdown guide is here: [your guide link]
+I'd love to know, do you already have a skincare routine you love, or are you starting fresh?
+
+Two weeks later:
+Hey {{contact.first_name}}! 💕 Just wanted to check in and see if you've had a chance to look through your Bridal Beauty Countdown! I'd love to help you get a head start on your skincare. What's your biggest skin concern right now?
+
+Six months before the wedding:
+Hi {{contact.first_name}}! 💍 Your wedding is getting closer! Now is a great time to get consistent with your skincare so you're not scrambling right before the big day. Would you like some help creating a simple routine for your skin?
+
+Three months before the wedding:
+Hi {{contact.first_name}}! 💕 Just checking in on your bridal skincare! How is your skin feeling lately? Is there anything you'd love to improve before your wedding?
+
+One month before the wedding:
+ONE MONTH until your wedding, {{contact.first_name}}!! 💍 Now is the time to stick with what your skin knows and loves! Have you checked to make sure you're stocked up on your skincare favorites for the wedding and honeymoon?
+
+=== win-100|basic ===
+#### **Enter to Win $100**
+
+**Hook**
+
+  - Enter to win **$100**! 🎉 Drop your info below for your chance to win.
+  - Who couldn’t use an extra $100?! Enter the giveaway — it only takes a few seconds.
+  - Win $100 just for learning something new! Enter for your chance + get an inside look at the Mary Kay business.
+
+**Description**
+
+  - **Short Version:****
+    **Enter to win a $100 prize! Just watch the video + fill out the form below to get your name in the drawing.
+  - **Long Version:****
+    **I’m giving away a $100 prize, and all you have to do is enter below!
+     This also gives you access to insider info about the Mary Kay opportunity — in case you’ve ever wondered what it’s all about. There’s no pressure, no commitments, and nothing to lose… Just a fun chance to win $100 and learn something new!
+
+Thank-you message after they submit:
+You’re in, beautiful!
+  - Click below to learn more while you wait for the drawing. 💕
+
+=== win-100|plus ===
+#### **Enter to Win $100**
+
+**Hook**
+
+  - Enter to win **$100**! 🎉 Drop your info below for your chance to win.
+  - Who couldn’t use an extra $100?! Enter the giveaway — it only takes a few seconds.
+  - Win $100 just for learning something new! Enter for your chance + get an inside look at the Mary Kay business.
+
+**Description**
+
+  - **Short Version:****
+    **Enter to win a $100 prize! Just watch the video + fill out the form below to get your name in the drawing.
+  - **Long Version:****
+    **I’m giving away a $100 prize, and all you have to do is enter below!
+     This also gives you access to insider info about the Mary Kay opportunity — in case you’ve ever wondered what it’s all about. There’s no pressure, no commitments, and nothing to lose… Just a fun chance to win $100 and learn something new!
+
+**Submit “Thank You” Message**
+
+  - **Submission with Automation Texting Delivery:**
+  - **Submission for Direct Delivery / No Automation:** You’re in, beautiful!
+  - Click below to learn more while you wait for the drawing. 💕
+
+=== leadership|plus ===
+# Leadership Alignment Assessment (quiz, Plus, for team member leads)
+
+A short quiz that sorts someone into one of four paths: Brand Ambassador, Influencer, Emerging Leader or Visionary Mentor. Posts should invite her to find her path. Never promise earnings or a title.
+
+# Texts the automation sends on its own
+
+**The Brand Ambassador Path - Personal Use Consultant**
+
+Your Results:  
+  
+ ð¸ The Brand Ambassador  
+  
+ Connection • Consistency • Confidence  
+  
+You thrive in spaces where relationships matter and clarity is present. You enjoy showing up, sharing what you love, and being part of something meaningful without the pressure to build or lead from the front.  
+  
+In this season, you’re most supported when:  
+  
+• The structure already exists  
+  
+• Expectations are clear and simple  
+  
+• You can focus on connection, not creation  
+  
+You bring warmth, trust, and consistency to the spaces you’re part of. Your impact often shows up through presence and relationships.
+
+  
+
+**Wait 5 minutes**
+
+Hey {{contact.first\_name}},  
+  
+ Thanks for taking a moment to complete the quiz. ð  
+  
+Based on your results, it looks like you would be a great fit for our Brand Ambassador ecommerce platform\!  
+  
+If you are ready to get started now, here is the link: [your link]  
+  
+  
+What questions do you have?
+
+**The Influencer Path - 30% Tier / ECommerce Path****  
+
+Your Results:  
+ ✨ The Influencer  
+  
+You’re drawn to using your voice, presence, or platform to create connection. You don’t need heavy structure. You value flexibility, creativity, and autonomy.  
+  
+In this season, you’re most supported when:  
+  
+You have tools that work behind the scenes  
+  
+You’re free to express yourself authentically  
+  
+Systems feel light, not restrictive  
+  
+You naturally think in terms of reach, visibility, and influence. You’re less interested in traditional paths and more interested in creating momentum through content, connection, and community.
+
+  
+
+**Wait 5 minutes**
+
+Hey {{contact.first\_name}},  
+  
+ Thanks for taking a moment to complete the quiz. ð  
+  
+Based on your results, it looks like you would be a great fit for our ecommerce platform\!  
+  
+ If you are ready to get started now, here is the link: [your link]  
+  
+What questions do you have?
+
+**The Emerging Leader Path - Future Red Jackets****  
+
+Your Results:  
+ ð± The Emerging Leader  
+  
+You feel ready for more responsibility, more growth, more leadership, but you also value guidance as you step forward. You’re open to being coached, supported, and challenged as you move up the path.  
+  
+In this season, you’re most supported when:  
+  
+Expectations and next steps are clear  
+  
+Mentorship and feedback are available  
+  
+Growth feels intentional, not overwhelming  
+  
+You’re building confidence through action and learning. This is a powerful phase where belief, structure, and encouragement can accelerate your momentum.
+
+  
+
+**Wait 5 minutes**
+
+Hey {{contact.first\_name}},  
+  
+ Thanks for taking a moment to complete the quiz. ð  
+  
+Based on your results, we see that growth is an important part of your value systems. It is your time to join an organization that wants to help nurture your growth into mentorship.  
+  
+If you are ready to get started now, here is the link: [your link]  
+  
+What questions do you have?
+
+**The Visionary Mentor Path - Future Directors**
+
+Your Results:  
+ ð The Visionary Mentor  
+  
+You’re called to lead, not just through achievement, but through people. You’re energized by mentoring, team building, and helping others grow into their potential.  
+  
+In this season, you’re most supported when:  
+  
+• You can develop people  
+• Your impact extends through others  
+• Leadership feels purposeful and aligned  
+  
+You’re thinking long-term: culture, legacy, and sustainability. Building a community isn’t about numbers. It’s about shaping people and creating meaningful growth.
+
+  
+
+**Wait 5 minutes**
+
+  
+
+Hey {{contact.first\_name}},  
+  
+ Thanks for taking a moment to complete the quiz. ð  
+  
+Based on your results, you are probably already a leader in your community.  
+  
+Have you considered creating a community and culture around your already developed leadership skills?

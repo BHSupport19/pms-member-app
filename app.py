@@ -24,9 +24,11 @@ app.config.update(SESSION_COOKIE_SECURE=True, SESSION_COOKIE_HTTPONLY=True,
                   SESSION_COOKIE_SAMESITE="Lax",
                   PERMANENT_SESSION_LIFETIME=datetime.timedelta(days=30))
 
-QUIZZES = {"signature-glow", "coverage"}
+QUIZZES = {"signature-glow", "coverage", "leadership"}
 MAGNETS = {"general", "glow-up", "busy-momma", "postpartum", "mistakes",
-           "skin-analyzer", "signature-glow", "coverage"}
+           "skin-analyzer", "signature-glow", "coverage",
+           "makeup-drawer", "free-samples", "birthday-club", "mascara-club", "lip-kit",
+           "color-mistakes", "color-tired", "ai-foundation", "bridal", "win-100", "leadership"}
 PLAN_RULES = {
     "basic": "Her plan is BASIC. Nothing on her site sends follow-ups on its own. Never say or imply anything sends automatically. When a lead is involved, give her the follow-up message to send herself.",
     "plus": "Her plan is PLUS (automated). If the lesson lists texts the automation sends, tell her what is already sent so she doesn't double text, and help with what to say when someone replies. If it lists none, don't claim anything sends automatically.",
