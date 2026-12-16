@@ -5,7 +5,7 @@ from itsdangerous import URLSafeTimedSerializer, BadData
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 60_000
-MODEL = "claude-haiku-5-5"
+MODEL = "claude-sonnet-5-5"
 DAILY_LIMIT = 200          # everyone together
 MEMBER_DAILY_LIMIT = 30    # one member
 used = {}
@@ -206,6 +206,18 @@ def get_help():
     used[("help", today, email)] = used.get(("help", today, email), 0) + 1
     return jsonify(ok="Sent! We'll reply to your email.")
 
+# A link that closes a message hurts text and email delivery.
+ENDS_WITH_LINK = re.compile(r"(\[[^\]\n]*link\]|https?://\S+)[^\w\n]*(\n\s*\n|\Z)", re.I)
+
+def check(draft, stop_reason, wants_posts):
+    if stop_reason == "max_tokens" or not draft:
+        return "cut off"
+    if wants_posts and not re.search(r"(?m)^\s*(Option\s*)?3\b", draft):
+        return "has fewer than 3 posts"
+    if ENDS_WITH_LINK.search(draft):
+        return "ends a message with a link"
+    return ""
+
 @app.post("/api/ask")
 def ask():
     email, plan = member()
@@ -240,19 +252,24 @@ def ask():
     if not history and re.search(r"\b(posts?|captions?|reels?)\b", want, re.I):
         ask_now += ("\n\n(Give 3 different post options, numbered, each with its hook style and comment word. "
                     "Write new ones, don't copy a sample from the lesson. Then ask which one I like and end with one Tip: line.)")
+    wants_posts = ask_now != want
+    answer = ""
     try:
         import anthropic
-        msg = anthropic.Anthropic().messages.create(
-            model=MODEL, max_tokens=8000,  # includes the model's thinking
-            system=f"{read('instructions.md')}\n\n{PLAN_RULES[plan]}\n\nLESSON:\n{text}",
-            messages=history + [{"role": "user", "content": ask_now}])
-        answer = "".join(b.text for b in msg.content if b.type == "text").strip()
-        answer = tidy(answer)
-        if msg.__dict__.get("stop_reason") == "max_tokens":
-            app.logger.warning("Reply was cut off at max_tokens")
+        for attempt in range(2):
+            msg = anthropic.Anthropic().messages.create(
+                model=MODEL, max_tokens=8000,  # includes the model's thinking
+                system=f"{read('instructions.md')}\n\n{PLAN_RULES[plan]}\n\nLESSON:\n{text}",
+                messages=history + [{"role": "user", "content": ask_now}])
+            draft = tidy("".join(b.text for b in msg.content if b.type == "text").strip())
+            problem = check(draft, getattr(msg, "stop_reason", None), wants_posts)
+            if problem != "cut off":
+                answer = draft  # never show a half-finished reply
+            if not problem:
+                break
+            app.logger.warning("Reply %s (try %s)", problem, attempt + 1)
     except Exception:
         app.logger.exception("Claude request failed")
-        answer = ""
     if not answer:
         return jsonify(error="I couldn't write that just now. Try again in a minute."), 502
     return jsonify(answer=answer)
