@@ -16,18 +16,50 @@ h1{font:400 32px "Lobster Two",cursive;margin:0 0 12px}
 .card{background:#f7f3f1;border-radius:14px;padding:16px;margin-bottom:12px}
 .card p{margin:0}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:12px;background:#f7f3f1;border-top:1px solid #f4d0da}
-nav button{flex:1;border:0;border-radius:10px;padding:12px 4px;background:transparent;color:#505256;font:inherit;font-weight:600}
+nav button{flex:1;font-size:14px!important;border:0;border-radius:10px;padding:12px 4px;background:transparent;color:#505256;font:inherit;font-weight:600}
 nav button[aria-selected=true]{background:#d19ca9;color:#271a12}
 label{display:block;font-weight:600;margin-bottom:12px}
 select,textarea{display:block;box-sizing:border-box;width:100%;margin-top:4px;padding:10px;border:1px solid #f4d0da;border-radius:10px;background:#fff;color:#271a12;font:inherit;font-weight:300}
 form button,#copy{margin-right:6px;border:0;border-radius:10px;padding:12px 18px;background:#d19ca9;color:#271a12;font:inherit;font-weight:600}
 #answer{white-space:pre-wrap;margin-bottom:12px}
+.flow{text-align:center;margin-bottom:18px}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ways a,.step{display:block;background:#f7f3f1;border:1px solid #d19ca9;border-radius:12px;padding:10px 6px;color:#271a12;text-decoration:none;font-weight:600;line-height:1.3}
+.step small{display:block;font-weight:300}
+.arrow{color:#d19ca9;font-size:22px;line-height:1.2;padding:2px}
+details summary{font-weight:600;cursor:pointer}
+details ol{margin:10px 0;padding-left:22px}
+.go{display:block;width:100%;border:0;border-radius:10px;padding:12px;background:#d19ca9;color:#271a12;font:inherit;font-weight:600}
+.lesson{display:block;text-align:center;margin-top:10px;color:#7a3f4f}
+body[data-plan=basic] .plus-only,body:not([data-plan=basic]) .basic-only{display:none}
+.ways a:last-child{grid-column:1/-1}
 </style>
 </head>
 <body data-plan="__PLAN__">
 <main>
 <header><img src="/logo.png" alt="Pink Mini Site"></header>
-<section id="scripts">
+<section id="start">
+  <h1>Start Here</h1>
+  <a class="lesson" href="https://community.beckyhellerco.com" target="_blank" rel="noopener">New here? Start with Getting Started</a>
+  <div class="flow">
+    <p><b>Here's how it works.</b> Tap where you'll meet her.</p>
+    <div class="ways"><a href="#social">Social media</a><a href="#warm">Warm chat</a><a href="#booth">Vendor booths</a><a href="#boxes">Lead boxes</a><a href="#events">Events</a></div>
+    <div class="arrow">&darr;</div>
+    <div class="step">She shares her info<small>Her name, phone and email</small></div>
+    <div class="arrow">&darr;</div>
+    <div class="step">She gets your freebie<small>This is your lead magnet</small></div>
+    <div class="arrow">&darr;</div>
+    <div class="step"><span class="plus-only">She gets texts and emails<small>Your automation sends them for you</small></span><span class="basic-only">You follow up<small>The generator helps you write it</small></span></div>
+    <div class="arrow">&darr;</div>
+    <div class="step">She books with you</div>
+  </div>
+  <details class="card" id="social"><summary>Social media</summary><ol><li>Pick one freebie.</li><li>Tap "Write my post."</li><li>Post it, then send your link to anyone who comments.</li></ol><button type="button" class="go" data-ask="Write me a social media post for this lead magnet">Write my post</button><a class="lesson" href="https://community.beckyhellerco.com" target="_blank" rel="noopener">Learn more in the community</a><a class="lesson" href="https://community.beckyhellerco.com" target="_blank" rel="noopener">Grab a Canva template</a></details>
+  <details class="card" id="warm"><summary>Warm chat</summary><ol><li>Put your QR code on your lock screen.</li><li>Say, "I would love to send you a free gift. Scan here to enter your info super quick."</li><li>Let her scan it.</li></ol><button type="button" class="go" data-ask="What do I say in person to offer her this freebie with my QR code?">What do I say?</button><a class="lesson" href="https://community.beckyhellerco.com" target="_blank" rel="noopener">Learn more in the community</a></details>
+  <details class="card" id="booth"><summary>Vendor booths</summary><ol><li>Make a sign with your QR code.</li><li>Place the sign at your vendor booth and have every woman scan it instead of filling out paper.</li><li>Follow up that same week.</li></ol><button type="button" class="go" data-ask="What do I say at my vendor booth to get her to scan my QR code?">What do I say?</button><a class="lesson" href="https://community.beckyhellerco.com" target="_blank" rel="noopener">Learn more in the community</a><a class="lesson" href="https://community.beckyhellerco.com" target="_blank" rel="noopener">Grab a Canva template</a></details>
+  <details class="card" id="boxes"><summary>Lead boxes</summary><ol><li>Set out your box with a QR code sign.</li><li>Tell her what she gets for scanning.</li><li>Start following up.</li></ol><button type="button" class="go" data-ask="Write the words for my lead box sign with a QR code">Write my sign</button><a class="lesson" href="https://community.beckyhellerco.com" target="_blank" rel="noopener">Learn more in the community</a></details>
+  <details class="card" id="events"><summary>Events</summary><ol><li>Bring a sign with your QR code.</li><li>Invite every woman to scan it for a free gift.</li><li>Start following up.</li></ol><button type="button" class="go" data-ask="What do I say at an event to invite her to scan my QR code?">What do I say?</button><a class="lesson" href="https://community.beckyhellerco.com" target="_blank" rel="noopener">Learn more in the community</a></details>
+</section>
+<section id="scripts" hidden>
   <h1>Scripts &amp; Ideas</h1>
   <form id="ask" class="card">
     <label>Lead magnet
@@ -74,7 +106,8 @@ form button,#copy{margin-right:6px;border:0;border-radius:10px;padding:12px 18px
 </section>
 </main>
 <nav>
-  <button data-tab="scripts" aria-selected="true">Scripts &amp; Ideas</button>
+  <button data-tab="start" aria-selected="true">Start Here</button>
+  <button data-tab="scripts" aria-selected="false">Scripts &amp; Ideas</button>
   <button data-tab="automation" aria-selected="false">Automation</button>
   <button data-tab="help" aria-selected="false">Get help</button>
 </nav>
@@ -136,6 +169,13 @@ copyButton.onclick = async () => {
   copyButton.textContent = ok ? "Copied!" : "Press and hold the text to copy";
   setTimeout(() => copyButton.textContent = "Copy", 2500);
 };
+document.querySelectorAll(".ways a").forEach(a => a.onclick = () => {
+  document.querySelector(a.getAttribute("href")).open = true;
+});
+document.querySelectorAll(".go").forEach(g => g.onclick = () => {
+  document.querySelector('nav button[data-tab="scripts"]').click();
+  box.value = g.dataset.ask; scrollTo(0, 0);
+});
 const hf = document.getElementById("helpform"), note = document.getElementById("helpnote");
 hf.onsubmit = async e => {
   e.preventDefault();
