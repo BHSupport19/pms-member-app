@@ -16,7 +16,7 @@ h1{font:400 32px "Lobster Two",cursive;margin:0 0 12px}
 .card{background:#f7f3f1;border-radius:14px;padding:16px;margin-bottom:12px}
 .card p{margin:0}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:12px;background:#f7f3f1;border-top:1px solid #f4d0da}
-nav button{flex:1;font-size:14px!important;border:0;border-radius:10px;padding:12px 4px;background:transparent;color:#505256;font:inherit;font-weight:600}
+nav button{flex:1;font-size:13px!important;border:0;border-radius:10px;padding:12px 4px;background:transparent;color:#505256;font:inherit;font-weight:600}
 nav button[aria-selected=true]{background:#d19ca9;color:#271a12}
 label{display:block;font-weight:600;margin-bottom:12px}
 select,textarea{display:block;box-sizing:border-box;width:100%;margin-top:4px;padding:10px;border:1px solid #f4d0da;border-radius:10px;background:#fff;color:#271a12;font:inherit;font-weight:300}
@@ -25,7 +25,7 @@ form button,#copy{margin-right:6px;border:0;border-radius:10px;padding:12px 18px
 .flow{text-align:center;margin-bottom:18px}
 .ways{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ways a,.step{display:block;background:#f7f3f1;border:1px solid #d19ca9;border-radius:12px;padding:10px 6px;color:#271a12;text-decoration:none;font-weight:600;line-height:1.3}
-.step small{display:block;font-weight:300}
+.step small{display:block;font-weight:300;margin-top:4px;line-height:1.4}
 .arrow{color:#d19ca9;font-size:22px;line-height:1.2;padding:2px}
 details summary{font-weight:600;cursor:pointer}
 details ol{margin:10px 0;padding-left:22px}
@@ -36,6 +36,9 @@ body[data-plan=basic] .plus-only,body:not([data-plan=basic]) .basic-only{display
 .check{display:flex;gap:10px;font-weight:300;margin:12px 0 0}
 .check input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:#d19ca9}
 .gs ul{padding-left:20px}
+h2{font:400 26px "Lobster Two",cursive;margin:24px 0 12px}
+a.go{box-sizing:border-box;text-align:center;text-decoration:none;margin-top:10px}
+a.go[hidden]{display:none}
 </style>
 </head>
 <body data-plan="__PLAN__">
@@ -45,22 +48,24 @@ body[data-plan=basic] .plus-only,body:not([data-plan=basic]) .basic-only{display
   <h1>Start Here</h1>
   <a class="lesson" id="newhere" href="#">New here? Start with Getting Started</a>
   <div class="flow">
-    <p><b>Here's how it works.</b> Tap where you'll meet her.</p>
-    <div class="ways"><a href="#social">Social media</a><a href="#warm">Warm chat</a><a href="#booth">Vendor booths</a><a href="#boxes">Lead boxes</a><a href="#events">Events</a></div>
+    <p><b>Here's how it works.</b> Each step leads her to the next one, so a hello can turn into a customer.</p>
+    <div class="step">1. You meet her<small>Online or in person. This is where it starts.</small></div>
     <div class="arrow">&darr;</div>
-    <div class="step">She shares her info<small>Her name, phone and email</small></div>
+    <div class="step">2. She shares her info<small>Her name, phone and email. Now you can stay in touch instead of hoping she remembers you.</small></div>
     <div class="arrow">&darr;</div>
-    <div class="step">She gets your freebie<small>This is your lead magnet</small></div>
+    <div class="step">3. She gets your freebie<small>This is your lead magnet. It gives her something helpful and builds connection and trust with you.</small></div>
     <div class="arrow">&darr;</div>
-    <div class="step"><span class="plus-only">She gets texts and emails<small>Your automation sends them for you</small></span><span class="basic-only">You follow up<small>The generator helps you write it</small></span></div>
+    <div class="step"><span class="plus-only">4. She gets texts and emails</span><span class="basic-only">4. You follow up</span><small><span class="plus-only">Your automation sends them for you. Most women aren't ready the first day, so this keeps you on her mind.</span><span class="basic-only">Most women aren't ready the first day, so keep in touch. The generator helps you write it.</span></small></div>
     <div class="arrow">&darr;</div>
-    <div class="step">She books with you</div>
+    <div class="step">5. She books with you<small>Now you can help her in person or virtually. This is where sales and repeat customers come from.</small></div>
+    <p><b>Tap where you'll meet her.</b></p>
   </div>
   <details class="card" id="social"><summary>Social media</summary><ol><li>Pick one freebie.</li><li>Tap "Write my post."</li><li>Post it, then send your link to anyone who comments.</li></ol><button type="button" class="go" data-ask="Write me a social media post for this lead magnet">Write my post</button><a class="lesson" href="https://community.beckyhellerco.com" target="_blank" rel="noopener">Learn more in the community</a><a class="lesson" href="https://community.beckyhellerco.com" target="_blank" rel="noopener">Grab a Canva template</a></details>
   <details class="card" id="warm"><summary>Warm chat</summary><ol><li>Put your QR code on your lock screen.</li><li>Say, "I would love to send you a free gift. Scan here to enter your info super quick."</li><li>Let her scan it.</li></ol><button type="button" class="go" data-ask="What do I say in person to offer her this freebie with my QR code?">What do I say?</button><a class="lesson" href="https://community.beckyhellerco.com" target="_blank" rel="noopener">Learn more in the community</a></details>
   <details class="card" id="booth"><summary>Vendor booths</summary><ol><li>Make a sign with your QR code.</li><li>Place the sign at your vendor booth and have every woman scan it instead of filling out paper.</li><li>Follow up that same week.</li></ol><button type="button" class="go" data-ask="What do I say at my vendor booth to get her to scan my QR code?">What do I say?</button><a class="lesson" href="https://community.beckyhellerco.com" target="_blank" rel="noopener">Learn more in the community</a><a class="lesson" href="https://community.beckyhellerco.com" target="_blank" rel="noopener">Grab a Canva template</a></details>
   <details class="card" id="boxes"><summary>Lead boxes</summary><ol><li>Set out your box with a QR code sign.</li><li>Tell her what she gets for scanning.</li><li>Start following up.</li></ol><button type="button" class="go" data-ask="Write the words for my lead box sign with a QR code">Write my sign</button><a class="lesson" href="https://community.beckyhellerco.com" target="_blank" rel="noopener">Learn more in the community</a></details>
   <details class="card" id="events"><summary>Events</summary><ol><li>Bring a sign with your QR code.</li><li>Invite every woman to scan it for a free gift.</li><li>Start following up.</li></ol><button type="button" class="go" data-ask="What do I say at an event to invite her to scan my QR code?">What do I say?</button><a class="lesson" href="https://community.beckyhellerco.com" target="_blank" rel="noopener">Learn more in the community</a></details>
+  <h2>Make it pay off</h2>
   <details class="card" id="money"><summary>How this makes you money</summary><p>Your site collects names. Names turn into sales when you follow up.</p><ol><li>She scans and gets your freebie.</li><li><span class="plus-only">Your automation texts and emails her. You answer when she replies.</span><span class="basic-only">You text her and start a friendly chat.</span></li><li>You invite her to book a session.</li><li>She tries the products and orders what she loves.</li><li>You check in, and she orders again.</li></ol><p>More names means more chances to book. Keep adding them.</p></details>
   <details class="card" id="habit"><summary>Your 5 minutes a day</summary><p>Do these every work day. Small and steady wins.</p><ol><li>Share one post or story about your freebie.</li><li>Offer it to three women you know or meet.</li><li><span class="plus-only">Check for new leads and replies, and answer them.</span><span class="basic-only">Text every new lead, and answer replies.</span></li></ol><button type="button" class="go" data-ask="Write me a social media post for this lead magnet">Write today's post</button></details>
   <details class="card" id="ready"><summary>Is my site ready?</summary><p>Check off each place your Pink Mini Site shows up.</p><label class="check"><input type="checkbox" value="home"> Saved to your phone's home screen</label><label class="check"><input type="checkbox" value="lock"> On your lock screen wallpaper</label><label class="check"><input type="checkbox" value="groups"> Pinned in your customer groups</label><label class="check"><input type="checkbox" value="bio"> Link in your bio</label><label class="check"><input type="checkbox" value="email"> In your email signature</label><label class="check"><input type="checkbox" value="booth"> On your vendor event printouts</label><label class="check"><input type="checkbox" value="orders"> On what you tuck into customer orders</label></details>
@@ -108,6 +113,18 @@ body[data-plan=basic] .plus-only,body:not([data-plan=basic]) .basic-only{display
   </form>
   <div class="card" id="result" hidden><p id="answer"></p><button type="button" id="copy">Copy</button></div>
 </section>
+<section id="events-tab" hidden>
+  <h1>Events</h1>
+  <div class="card"><p><b style="font-weight:600;font-size:20px">Weekly Q&amp;A</b><br>Every Wednesday at noon<br>Watch in our Facebook group or join on Zoom.</p>
+    <a class="go join" data-link="facebook">Join the Facebook group</a>
+    <a class="go join" data-link="zoom">Join on Zoom</a></div>
+  <form id="qaform" class="card">
+    <label>Got a question or an idea for Wednesday?
+      <textarea name="message" rows="4" maxlength="2000" required></textarea></label>
+    <button>Send it</button>
+    <p class="note"></p>
+  </form>
+</section>
 <section id="help" hidden>
   <h1>Get help</h1>
   <form id="helpform" class="card">
@@ -123,6 +140,7 @@ body[data-plan=basic] .plus-only,body:not([data-plan=basic]) .basic-only{display
   <button data-tab="start" aria-selected="true">Start Here</button>
   <button data-tab="learn" aria-selected="false">Getting Started</button>
   <button data-tab="scripts" aria-selected="false">Scripts &amp; Ideas</button>
+  <button data-tab="events-tab" aria-selected="false">Events</button>
   <button data-tab="help" aria-selected="false">Get help</button>
 </nav>
 <script>
@@ -202,22 +220,30 @@ checks.forEach(c => {
 document.getElementById("newhere").onclick = e => {
   e.preventDefault(); document.querySelector('nav button[data-tab="learn"]').click(); scrollTo(0, 0);
 };
-const hf = document.getElementById("helpform"), note = document.getElementById("helpnote");
-hf.onsubmit = async e => {
+// Paste the two links here. A button stays hidden until its link is filled in.
+const LINKS = {facebook: "", zoom: ""};
+document.querySelectorAll(".join").forEach(a => {
+  const url = LINKS[a.dataset.link];
+  a.hidden = !url;
+  if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+});
+const sender = (form, kind) => form.onsubmit = async e => {
   e.preventDefault();
-  const b = hf.querySelector("button");
+  const b = form.querySelector("button"), note = form.querySelector("p");
   b.disabled = true; note.textContent = "Sending...";
   try {
     const r = await fetch("/api/help", {method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({message: hf.elements.message.value})});
+      body: JSON.stringify({message: form.elements.message.value, kind})});
     const d = await r.json();
     note.textContent = d.ok || d.error;
-    if (d.ok) hf.reset();
+    if (d.ok) form.reset();
   } catch {
     note.textContent = "That didn't send. Please try again.";
   }
   b.disabled = false;
 };
+sender(document.getElementById("helpform"), "help");
+sender(document.getElementById("qaform"), "question");
 </script>
 </body>
 </html>

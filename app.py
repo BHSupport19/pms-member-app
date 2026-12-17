@@ -185,6 +185,7 @@ def get_help():
     text = str(data.get("message", "")).strip()[:2000] if isinstance(data, dict) else ""
     if not text:
         return jsonify(error="Type your question first."), 400
+    question = data.get("kind") == "question"  # from the Events tab
     today = datetime.date.today()
     if used.get(("help", today, email), 0) >= 5:
         return jsonify(error="We've got your messages. We'll be in touch soon."), 429
@@ -196,7 +197,7 @@ def get_help():
         name = full_name(find_contact(email)) or "Name not on file"
         ghl("POST", "/conversations/messages", {
             "type": "Email", "contactId": contact["id"], "status": "pending",
-            "subject": f"Pink Mini Sites help ({plan.title()}): {name}",
+            "subject": f"Pink Mini Sites {'Q&A question' if question else 'help'} ({plan.title()}): {name}",
             "html": f"<p><b>From:</b> {escape(name)}<br><b>Email:</b> {escape(email)}<br><b>Plan:</b> {plan.title()}</p>"
                     f"<p>{escape(text).replace(chr(10), '<br>')}</p>"
                     "<p>Reply to the member at the email above, not to this message.</p>"})
@@ -204,7 +205,7 @@ def get_help():
         app.logger.exception("Help request failed")
         return jsonify(error="That didn't send. Please try again in a minute."), 502
     used[("help", today, email)] = used.get(("help", today, email), 0) + 1
-    return jsonify(ok="Sent! We'll reply to your email.")
+    return jsonify(ok="Sent! Watch for it at a Wednesday Q&A." if question else "Sent! We'll reply to your email.")
 
 # A link that closes a message hurts text and email delivery.
 ENDS_WITH_LINK = re.compile(r"(\[[^\]\n]*link\]|https?://\S+)[^\w\n]*(\n\s*\n|\Z)", re.I)
