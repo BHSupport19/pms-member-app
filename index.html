@@ -33,6 +33,9 @@ details ol{margin:10px 0;padding-left:22px}
 .lesson{display:block;text-align:center;margin-top:10px;color:#7a3f4f}
 body[data-plan=basic] .plus-only,body:not([data-plan=basic]) .basic-only{display:none}
 .ways a:last-child{grid-column:1/-1}
+.check{display:flex;gap:10px;font-weight:300;margin:12px 0 0}
+.check input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:#d19ca9}
+.gs ul{padding-left:20px}
 </style>
 </head>
 <body data-plan="__PLAN__">
@@ -40,7 +43,7 @@ body[data-plan=basic] .plus-only,body:not([data-plan=basic]) .basic-only{display
 <header><img src="/logo.png" alt="Pink Mini Site"></header>
 <section id="start">
   <h1>Start Here</h1>
-  <a class="lesson" href="https://community.beckyhellerco.com" target="_blank" rel="noopener">New here? Start with Getting Started</a>
+  <a class="lesson" id="newhere" href="#">New here? Start with Getting Started</a>
   <div class="flow">
     <p><b>Here's how it works.</b> Tap where you'll meet her.</p>
     <div class="ways"><a href="#social">Social media</a><a href="#warm">Warm chat</a><a href="#booth">Vendor booths</a><a href="#boxes">Lead boxes</a><a href="#events">Events</a></div>
@@ -58,6 +61,21 @@ body[data-plan=basic] .plus-only,body:not([data-plan=basic]) .basic-only{display
   <details class="card" id="booth"><summary>Vendor booths</summary><ol><li>Make a sign with your QR code.</li><li>Place the sign at your vendor booth and have every woman scan it instead of filling out paper.</li><li>Follow up that same week.</li></ol><button type="button" class="go" data-ask="What do I say at my vendor booth to get her to scan my QR code?">What do I say?</button><a class="lesson" href="https://community.beckyhellerco.com" target="_blank" rel="noopener">Learn more in the community</a><a class="lesson" href="https://community.beckyhellerco.com" target="_blank" rel="noopener">Grab a Canva template</a></details>
   <details class="card" id="boxes"><summary>Lead boxes</summary><ol><li>Set out your box with a QR code sign.</li><li>Tell her what she gets for scanning.</li><li>Start following up.</li></ol><button type="button" class="go" data-ask="Write the words for my lead box sign with a QR code">Write my sign</button><a class="lesson" href="https://community.beckyhellerco.com" target="_blank" rel="noopener">Learn more in the community</a></details>
   <details class="card" id="events"><summary>Events</summary><ol><li>Bring a sign with your QR code.</li><li>Invite every woman to scan it for a free gift.</li><li>Start following up.</li></ol><button type="button" class="go" data-ask="What do I say at an event to invite her to scan my QR code?">What do I say?</button><a class="lesson" href="https://community.beckyhellerco.com" target="_blank" rel="noopener">Learn more in the community</a></details>
+  <details class="card" id="money"><summary>How this makes you money</summary><p>Your site collects names. Names turn into sales when you follow up.</p><ol><li>She scans and gets your freebie.</li><li><span class="plus-only">Your automation texts and emails her. You answer when she replies.</span><span class="basic-only">You text her and start a friendly chat.</span></li><li>You invite her to book a session.</li><li>She tries the products and orders what she loves.</li><li>You check in, and she orders again.</li></ol><p>More names means more chances to book. Keep adding them.</p></details>
+  <details class="card" id="habit"><summary>Your 5 minutes a day</summary><p>Do these every work day. Small and steady wins.</p><ol><li>Share one post or story about your freebie.</li><li>Offer it to three women you know or meet.</li><li><span class="plus-only">Check for new leads and replies, and answer them.</span><span class="basic-only">Text every new lead, and answer replies.</span></li></ol><button type="button" class="go" data-ask="Write me a social media post for this lead magnet">Write today's post</button></details>
+  <details class="card" id="ready"><summary>Is my site ready?</summary><p>Check off each place your Pink Mini Site shows up.</p><label class="check"><input type="checkbox" value="home"> Saved to your phone's home screen</label><label class="check"><input type="checkbox" value="lock"> On your lock screen wallpaper</label><label class="check"><input type="checkbox" value="groups"> Pinned in your customer groups</label><label class="check"><input type="checkbox" value="bio"> Link in your bio</label><label class="check"><input type="checkbox" value="email"> In your email signature</label><label class="check"><input type="checkbox" value="booth"> On your vendor event printouts</label><label class="check"><input type="checkbox" value="orders"> On what you tuck into customer orders</label></details>
+</section>
+<section id="learn" hidden>
+  <h1>Getting Started</h1>
+  <p>Go in order. One a day is plenty.</p>
+  <details class="card gs"><summary>1. Make your site easy to open</summary><p>If it isn't one tap away, you won't use it.</p><p><b>iPhone</b></p><ul><li>Open your site in Safari</li><li>Tap the share button</li><li>Tap Add to Home Screen, then Add</li></ul><p><b>Android</b></p><ul><li>Open your site in Chrome</li><li>Tap the three dots</li><li>Tap Add to Home Screen, then confirm</li></ul><p><b>Then</b></p><ul><li>Bookmark your site on your computer</li><li>Save your QR code to your photos and lock screen</li><li>Open your site from your home screen, bookmark and QR code to make sure they all work</li></ul></details>
+  <details class="card gs"><summary>2. Make it your only link</summary><p>Send everyone to one place.</p><p><b>Swap out</b></p><ul><li>Google Forms</li><li>Separate booking links</li><li>Linktree and other link-in-bios</li><li>Sample request forms</li><li>Old websites, landing pages and random Canva links</li></ul><p><b>Add your site to</b></p><ul><li>Instagram, Facebook, TikTok, Pinterest and YouTube</li><li>Your email signature</li><li>Text templates</li><li>Your VIP group pinned post</li><li class="plus-only">Your automated texts and emails</li></ul><p><b>Then clean up</b></p><p>Check old posts, pinned posts, QR codes and lead magnet links.</p><p>When someone asks how to book, shop or get samples, say, "Here's my site. It has everything in one place."</p></details>
+  <details class="card gs"><summary>3. Use it in warm chats</summary><p>You aren't pitching. You're making the next step easy.</p><p><b>Great times to share</b></p><ul><li>She compliments your skin or makeup</li><li>She asks what you use</li><li>She needs help with products</li><li>She wants to book</li><li>She mentions wanting extra income</li><li>She was referred to you, or you're reconnecting</li></ul><p><b>What to say</b></p><ul><li>Skin: "Thank you! I have a free skincare guide. Scan this to grab it."</li><li class="plus-only">Makeup: "Thank you! I have a fun quiz that helps you find your products. Want it?"</li><li class="basic-only">Makeup: "Thank you! I have a free makeup guide. Want it?"</li><li>Booking: "Absolutely! My booking link is right here on my site."</li><li>Products: "I have a few free tools to help you figure out what works best."</li></ul><p>This week, use your site in one real conversation.</p></details>
+  <details class="card gs"><summary>4. Set up your warm chat QR code</summary><div class="plus-only"><ul><li>Use your special link: yoursite.com/#new</li><li>Make your QR code from that link, so your follow up starts</li><li>Put it on your lock screen with a Canva template</li><li>Say, "I'd love to send you a free gift. Scan here."</li></ul></div><div class="basic-only"><ul><li>Make a QR code from your site link</li><li>Put it on your lock screen with a Canva template</li><li>Follow up yourself. Your site doesn't send it for you.</li></ul></div><a class="lesson" href="https://community.beckyhellerco.com" target="_blank" rel="noopener">Canva templates</a></details>
+  <details class="card gs"><summary>5. Follow up</summary><div class="plus-only"><p>When she fills out a form, books or takes a quiz:</p><ul><li>She gets what she signed up for</li><li>Her info is saved</li><li>Your follow up can start on its own</li><li>You know she's interested</li></ul><p>You focus on conversations. Your system keeps it going.</p></div><div class="basic-only"><p>Your site collects your leads in one place. Follow up isn't automatic, so text her yourself.</p></div><p>This week, test one form, lead magnet or booking link.</p></details>
+  <details class="card gs"><summary>6. Events and everyday life</summary><p><b>Put your QR code on</b></p><ul><li>Table signs and displays</li><li>Your checkout table</li><li>Thank you cards, reorder bags, sample packets and gift bags</li></ul><p><b>Use it</b></p><ul><li>At vendor booths, instead of paper forms</li><li>At the end of appointments</li><li>Networking, errands, school pickup, church, kids' sports and girls' nights</li></ul><p>This week, pick one new place to use it.</p></details>
+  <details class="card gs"><summary>7. Use it in your marketing</summary><ul><li>Post about your free tools, not only products</li><li>Add your link to Instagram stories</li><li>Add it to your email signature</li><li>Send it when someone asks how to shop, book or get samples</li><li>Pin it in your customer group</li><li>Send it in messages when someone engages</li></ul><p>Try, "Not sure what makeup colors fit you best? Start here."</p><p>You don't need to post it every day. Start with one spot this week.</p></details>
+  <details class="card gs"><summary>8. Know your tools</summary><ul><li><b>Lead magnets:</b> free guides that start conversations</li><li><b>Quizzes:</b> for when she isn't sure what she needs <span class="plus-only">(on your plan)</span><span class="basic-only">(Plus plan)</span></li><li><b>Booking buttons:</b> facials, parties, bridal and shade matching</li><li><b>Shopping links:</b> for when she's ready to buy</li><li><b>Contact forms:</b> an easy way to raise her hand</li></ul><p>Pick one tool this week and share it.</p></details>
 </section>
 <section id="scripts" hidden>
   <h1>Scripts &amp; Ideas</h1>
@@ -90,10 +108,6 @@ body[data-plan=basic] .plus-only,body:not([data-plan=basic]) .basic-only{display
   </form>
   <div class="card" id="result" hidden><p id="answer"></p><button type="button" id="copy">Copy</button></div>
 </section>
-<section id="automation" hidden>
-  <h1>Automation</h1>
-  <div class="card"><p>Coming soon. You'll be able to see who's in your automation here.</p></div>
-</section>
 <section id="help" hidden>
   <h1>Get help</h1>
   <form id="helpform" class="card">
@@ -107,8 +121,8 @@ body[data-plan=basic] .plus-only,body:not([data-plan=basic]) .basic-only{display
 </main>
 <nav>
   <button data-tab="start" aria-selected="true">Start Here</button>
+  <button data-tab="learn" aria-selected="false">Getting Started</button>
   <button data-tab="scripts" aria-selected="false">Scripts &amp; Ideas</button>
-  <button data-tab="automation" aria-selected="false">Automation</button>
   <button data-tab="help" aria-selected="false">Get help</button>
 </nav>
 <script>
@@ -176,6 +190,18 @@ document.querySelectorAll(".go").forEach(g => g.onclick = () => {
   document.querySelector('nav button[data-tab="scripts"]').click();
   box.value = g.dataset.ask; scrollTo(0, 0);
 });
+let done = [];
+try { done = JSON.parse(localStorage.getItem("ready")) || []; } catch {}
+const checks = [...document.querySelectorAll(".check input")];
+checks.forEach(c => {
+  c.checked = done.includes(c.value);
+  c.onchange = () => {
+    try { localStorage.setItem("ready", JSON.stringify(checks.filter(x => x.checked).map(x => x.value))); } catch {}
+  };
+});
+document.getElementById("newhere").onclick = e => {
+  e.preventDefault(); document.querySelector('nav button[data-tab="learn"]').click(); scrollTo(0, 0);
+};
 const hf = document.getElementById("helpform"), note = document.getElementById("helpnote");
 hf.onsubmit = async e => {
   e.preventDefault();
